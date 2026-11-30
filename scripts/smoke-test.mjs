@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // =========================================================================
-// Rauchtest für ArbeitsSafe (Playwright, optional – nicht Teil von `build`)
+// Rauchtest für Aufsicht+ (Playwright, optional – nicht Teil von `build`)
 // Aufruf: npm test   (benötigt ein installiertes Playwright + Chromium)
 // =========================================================================
 import http from 'node:http';

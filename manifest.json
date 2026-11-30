@@ -1,6 +1,6 @@
 {
-  "name": "ArbeitsSafe",
-  "short_name": "ArbeitsSafe",
+  "name": "Aufsicht+",
+  "short_name": "Aufsicht+",
   "description": "Ihr smarter Generator für Revisionsschreiben im Arbeitsschutz.",
   "start_url": "./index.html",
   "scope": "./",

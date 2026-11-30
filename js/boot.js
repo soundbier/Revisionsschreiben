@@ -76,7 +76,7 @@
         var title = document.createElement('p');
         title.id = 'bootFailTitle';
         title.className = 'state-title';
-        title.textContent = 'ArbeitsSafe konnte nicht gestartet werden';
+        title.textContent = 'Aufsicht+ konnte nicht gestartet werden';
         var text = document.createElement('p');
         text.className = 'state-text';
         text.textContent = offline

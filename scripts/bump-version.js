@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // =========================================================================
-// Automatischer Versions-Bumper für ArbeitsSafe
+// Automatischer Versions-Bumper für Aufsicht+
 // -------------------------------------------------------------------------
 // Erhöht die Patch-Version an allen Stellen im Projekt konsistent, damit
 // der Service-Worker-Cache (sw2.js) bei jeder Code-Änderung garantiert
@@ -68,7 +68,7 @@ function updateHtml(newVersion) {
         let content = fs.readFileSync(p, 'utf8');
         content = content.replace(/((?:href|src)="(?:css|js)\/[\w/.-]+\.(?:css|js)\?v=)[\d.]+(")/g, `$1${newVersion}$2`);
         // Sichtbare Versionsanzeige im UI.
-        if (p === INDEX_HTML) content = content.replace(/(ArbeitsSafe · Version )[\d.]+/, `$1${newVersion}`);
+        if (p === INDEX_HTML) content = content.replace(/(Aufsicht\+ · Version )[\d.]+/, `$1${newVersion}`);
         fs.writeFileSync(p, content);
     }
 }
@@ -78,14 +78,14 @@ function updatePackageAndReadme(newVersion) {
     fs.writeFileSync(PACKAGE_JSON, pkg.replace(/("version":\s*")[\d.]+(")/, `$1${newVersion}$2`));
     if (fs.existsSync(README)) {
         const md = fs.readFileSync(README, 'utf8');
-        fs.writeFileSync(README, md.replace(/(ArbeitsSafe \S* ?\(v)[\d.]+(\))/, `$1${newVersion}$2`));
+        fs.writeFileSync(README, md.replace(/(Aufsicht\+ \S* ?\(v)[\d.]+(\))/, `$1${newVersion}$2`));
     }
 }
 
 function updateServiceWorker(newVersion) {
     let content = fs.readFileSync(SW_JS, 'utf8');
     content = content.replace(
-        /(ArbeitsSafe Service Worker — v)[\d.]+/,
+        /(Aufsicht\+ Service Worker — v)[\d.]+/,
         `$1${newVersion}`
     );
     content = content.replace(

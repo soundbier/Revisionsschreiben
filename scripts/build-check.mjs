@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // =========================================================================
-// Build-Prüfung für ArbeitsSafe (ohne Abhängigkeiten, kein Bundling)
+// Build-Prüfung für Aufsicht+ (ohne Abhängigkeiten, kein Bundling)
 // -------------------------------------------------------------------------
 // 1. Syntaxprüfung aller ES-Module unter js/ und des Service Workers
 // 2. Validierung der Revisionsbogen-Definition und der Standard-Zuordnung der Textbausteine

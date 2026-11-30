@@ -1,5 +1,5 @@
 // =========================================================================
-// ArbeitsSafe Service Worker — v2.1.60
+// Aufsicht+ Service Worker — v2.1.60
 // -------------------------------------------------------------------------
 // Jede Version liefert ausschließlich aus ihrem eigenen, vollständig geladenen
 // Cache aus (Cache-First, kein Nachschreiben aus dem Netz). Eine neue Version
