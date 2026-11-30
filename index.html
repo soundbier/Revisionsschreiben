@@ -276,6 +276,13 @@
                         <span class="settings-row-sub">Zurück zur Standard-Datenbank</span>
                     </span>
                 </button>
+                <button type="button" class="settings-row" id="settingsEigeneBtn">
+                    <span class="js-icon" data-icon="sparkles"></span>
+                    <span class="settings-row-text">
+                        <span>Eigene Textbausteine</span>
+                        <span class="settings-row-sub" id="settingsEigeneSub">Anlegen, bearbeiten und löschen – nur auf diesem Gerät</span>
+                    </span>
+                </button>
                 <button type="button" class="settings-row is-danger" id="settingsResetTexteBtn" hidden>
                     <span class="js-icon" data-icon="rotate"></span>
                     <span class="settings-row-text">
@@ -418,6 +425,36 @@
             </div>
 
             <p class="app-version">Aufsicht+ · Version 2.1.60</p>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="eigeneModal" hidden role="dialog" aria-modal="true" aria-labelledby="eigeneTitle">
+    <div class="modal-card">
+        <div class="modal-head">
+            <h2 id="eigeneTitle">Eigene Textbausteine</h2>
+            <button type="button" class="icon-btn" data-close-modal aria-label="Schließen">
+                <span class="js-icon" data-icon="x"></span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <button type="button" class="btn btn--primary" id="eigeneNeuBtn">
+                <span class="js-icon" data-icon="plus" data-size="16"></span> Neuer Textbaustein
+            </button>
+            <form class="eigene-neu" id="eigeneNeuForm" hidden>
+                <label class="field-label" for="eigeneGesetz">Gesetz</label>
+                <select class="select" id="eigeneGesetz" name="gesetz" required></select>
+                <label class="field-label" for="eigeneParagraf">Paragraf</label>
+                <select class="select" id="eigeneParagraf" name="paragraf" required></select>
+                <label class="field-label" for="eigeneAbsatz">Absatz</label>
+                <select class="select" id="eigeneAbsatz" name="absatz" required></select>
+                <div class="eigene-neu-foot">
+                    <button type="button" class="btn btn--ghost" id="eigeneNeuAbbrechen">Abbrechen</button>
+                    <button type="submit" class="btn btn--primary">Weiter</button>
+                </div>
+            </form>
+            <ul class="eigene-liste" id="eigeneListe"></ul>
+            <p class="settings-row-sub">Eigene Textbausteine gelten nur auf diesem Gerät, auch im Revisionsbogen, und bleiben bei Updates erhalten. Sie sind in der Sicherung (JSON) enthalten.</p>
         </div>
     </div>
 </div>

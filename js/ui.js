@@ -625,7 +625,10 @@ function normTemplate(item) {
             </div>
             <div class="baustein-text clamp js-clampable">${highlight(baustein, highlightRegex)}</div>
             <button type="button" class="toggle-more js-toggle-more">${icon('chevronDown', 14)} Mehr anzeigen</button>
-        </div>` : ''}
+        </div>` : `
+        <div class="baustein-neu">
+            <button type="button" class="btn btn--ghost btn--sm js-edit-baustein" data-id="${escapeHTML(item.id)}">${icon('plus', 14)} Textbaustein anlegen</button>
+        </div>`}
     </section>`;
 }
 
