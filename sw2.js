@@ -1,5 +1,5 @@
 // =========================================================================
-// Aufsicht+ Service Worker — v2.2.1
+// Aufsicht+ Service Worker — v2.2.2
 // -------------------------------------------------------------------------
 // Jede Version liefert ausschließlich aus ihrem eigenen, vollständig geladenen
 // Cache aus (Cache-First, kein Nachschreiben aus dem Netz). Eine neue Version
@@ -9,7 +9,7 @@
 // jederzeit offline startet.
 // Offline-Modus (Einstellung in der App): kein Netzzugriff, Updates werden abgelehnt.
 // =========================================================================
-const CACHE_NAME = 'arbeitssafe-v2.2.1';
+const CACHE_NAME = 'arbeitssafe-v2.2.2';
 
 const ASSETS_TO_CACHE = [
     './',
@@ -37,6 +37,7 @@ const ASSETS_TO_CACHE = [
     'js/bogen/progress.js',
     'js/bogen/auswertung.js',
     'js/bogen/bausteine.js',
+    'js/bogen/reihenfolge.js',
     'src/data/revisionsbogen.json',
     'src/data/bausteine-zuordnung.json',
     'gesetze.csv',

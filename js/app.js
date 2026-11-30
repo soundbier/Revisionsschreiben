@@ -16,7 +16,7 @@ import {
     setDataStatus, syncSearchFieldState, isDesktop, isSplitView, DESKTOP_QUERY
 } from './ui.js';
 
-const APP_VERSION = '2.2.1';
+const APP_VERSION = '2.2.2';
 // Alle Module sind geladen und ausgewertet: Startwächter (js/boot.js) entwarnen.
 window.__arbeitssafeBoot?.();
 const LS = {
@@ -574,7 +574,8 @@ const BACKUP_SCHEMA = {
     arbeitsSafe_diktat_ok: oneOf('0', '1'),
     arbeitsSafe_bogen_einzel: v => v.length < 20,
     arbeitsSafe_bogen_wach: v => v.length < 20,
-    arbeitsSafe_bogen_privacy_open: oneOf('0', '1')
+    arbeitsSafe_bogen_privacy_open: oneOf('0', '1'),
+    arbeitsSafe_bogen_reihenfolge: isJson(isObj)
 };
 
 async function zeigeSpeicher() {

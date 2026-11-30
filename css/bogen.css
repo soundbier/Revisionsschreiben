@@ -1180,3 +1180,10 @@ details.bg-note > p { margin: var(--sp-1) 0 var(--sp-1) 22px; }
         padding: var(--sp-2) var(--sp-3); background: var(--c-surface); border-top: 1px solid var(--c-border);
     }
 }
+
+/* Reihenfolge (Einstellungen) */
+.bg-rf-row { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.bg-rf-row > span:first-child, .bg-rf-row > h2 { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.bg-rf-item { padding: var(--sp-2) 0; border-top: 1px solid var(--border, #ccc); }
+.bg-rf-btns { display: flex; gap: 2px; flex-shrink: 0; }
+.bg-rf-btns .icon-btn:disabled { opacity: .3; }
