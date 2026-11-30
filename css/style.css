@@ -3,6 +3,9 @@
    Design-System + responsives App-Shell-Layout (Mobile / Tablet / Desktop)
    ========================================================================= */
 
+/* App-Gefühl: kein Doppeltipp-Zoom (Pinch-Zoom bleibt erhalten) */
+html, body, * { touch-action: manipulation; }
+
 /* -------------------------------------------------------------------------
    1. DESIGN TOKENS
    ------------------------------------------------------------------------- */
