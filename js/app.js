@@ -3,7 +3,7 @@ import * as kv from './kv.js';
 import { safeSet, installErrorGuard, pruefeSpeicher, speicherNutzung, speicherText } from './guard.js';
 import { state, parseCSV, saveState, flushState, loadState, migrateEntwurfIds, ENTWURF_KEY } from './data.js';
 import { loadGesetze, fetchStandardCsv, parseGesetze, isValidGesetze, saveCustomCsv, clearCustomCsv, CUSTOM_KEY, TEXTE_KEY,
-    applyBausteinTexte, setBausteinText, resetBausteinText, resetAlleBausteinTexte, getBausteinTexte, BAUSTEIN_FELDER } from './gesetze.js';
+    applyBausteinTexte, setBausteinText, resetBausteinText, resetAlleBausteinTexte, getBausteinTexte, BAUSTEIN_FELDER, standardTexte, bausteinKey } from './gesetze.js';
 import { SPELLCHECK_KEY, THEME_KEY, FONTSIZE_KEY, LEGAL_KEY, CONFIRM_DELETE_KEY, OFFLINE_KEY, spellcheckEnabled, applySpellcheck,
     themePref, resolveTheme, fontSizePref, confirmDeleteEnabled, offlineEnabled, offlineSupported, syncOfflineMarker } from './appearance.js';
 import { RETENTION_KEY, retentionDays } from './bogen/store.js';
@@ -11,7 +11,7 @@ import {
     DOM, initIcons, confirmDialog, setThemeIcon, showToast, navigateTo,
     openFilterPanel, closeFilterPanel, isFilterPanelOpen, toggleDraftPanel,
     openModal, closeModal, closeTopMostOverlay,
-    updateDropdowns, renderResults, renderSkeletons, renderDraft, refreshNormCard,
+    escapeHTML, updateDropdowns, renderResults, renderSkeletons, renderDraft, refreshNormCard,
     toggleClamp, autoSizeTextarea, copyText, copyDraft, downloadDraft, downloadBlob, resetSearchIndex,
     setDataStatus, syncSearchFieldState, isDesktop, isSplitView, DESKTOP_QUERY
 } from './ui.js';
@@ -169,7 +169,17 @@ function updateTexteResetBtn() {
     btn.hidden = !n;
     const sub = document.getElementById('settingsResetTexteSub');
     if (sub) sub.textContent = `${n} bearbeitete${n === 1 ? 'r Textbaustein' : ' Textbausteine'} auf Standard zurücksetzen`;
+    const eigeneSub = document.getElementById('settingsEigeneSub');
+    if (eigeneSub) eigeneSub.textContent = n
+        ? `${n} auf diesem Gerät angelegt oder bearbeitet`
+        : 'Anlegen, bearbeiten und löschen – nur auf diesem Gerät';
 }
+
+const normLabel = item =>
+    `${item.gesetzKuerzel} ${item.paragraf}${item.absatz ? ` Abs. ${item.absatz}` : ''}${item.titel ? ` — ${item.titel}` : ''}`;
+
+/** Hat die Datenbank (ohne eigene Texte) für diese Norm einen Textbaustein? */
+const hatStandard = item => BAUSTEIN_FELDER.some(f => standardTexte(item)[f]);
 
 function openBausteinEditor(id) {
     const item = state.gesetzeData.find(i => i.id === id);
@@ -177,10 +187,14 @@ function openBausteinEditor(id) {
     editItem = item;
     const modal = document.getElementById('bausteinModal');
     const form = document.getElementById('bausteinForm');
-    document.getElementById('bausteinSub').textContent =
-        `${item.gesetzKuerzel} ${item.paragraf}${item.absatz ? ` Abs. ${item.absatz}` : ''}${item.titel ? ` — ${item.titel}` : ''}`;
+    const std = hatStandard(item);
+    const leer = !BAUSTEIN_FELDER.some(f => item[f]);
+    document.getElementById('bausteinTitle').textContent = leer ? 'Textbaustein anlegen' : 'Textbaustein bearbeiten';
+    document.getElementById('bausteinSub').textContent = normLabel(item);
     document.getElementById('bausteinStdHinweis').hidden = !item._stdGeaendert;
-    document.getElementById('bausteinResetBtn').hidden = !item._eigen;
+    const resetBtn = document.getElementById('bausteinResetBtn');
+    resetBtn.hidden = !item._eigen;
+    resetBtn.textContent = std ? 'Standard wiederherstellen' : 'Baustein löschen';
     for (const f of BAUSTEIN_FELDER) form.elements[f].value = item[f] || '';
     openModal(modal);
     form.elements.mangelVorgefunden.focus();
@@ -195,8 +209,14 @@ function reapplyBausteinTexte() {
 
 function afterBausteinChange(msg) {
     reapplyBausteinTexte();
-    if (editItem) refreshNormCard(editItem.id); else renderResults();
+    // Neu angelegt oder gelöscht ändert die Treffer bei „nur mit Baustein“ – dann komplett neu zeichnen.
+    if (editItem && !DOM.hasBausteinFilter?.checked) refreshNormCard(editItem.id); else renderResults();
     closeModal(document.getElementById('bausteinModal'));
+    if (!eigeneModal()?.hidden) {
+        document.getElementById('eigeneNeuForm').hidden = true;
+        document.getElementById('eigeneNeuBtn').hidden = false;
+    }
+    renderEigeneListe();
     editItem = null;
     showToast(msg, 'success');
 }
@@ -212,8 +232,13 @@ async function saveBausteinEditor(e) {
 
 async function resetBausteinEditor() {
     if (!editItem) return;
+    const std = hatStandard(editItem);
+    if (!std) {
+        const ok = await confirmDialog({ title: 'Textbaustein löschen?', text: normLabel(editItem), okLabel: 'Löschen', danger: true });
+        if (!ok) return;
+    }
     try { await resetBausteinText(editItem); } catch { showToast('Zurücksetzen fehlgeschlagen', 'error'); return; }
-    afterBausteinChange('Standardtext wiederhergestellt');
+    afterBausteinChange(std ? 'Standardtext wiederhergestellt' : 'Textbaustein gelöscht');
 }
 
 async function resetAlleTexte() {
@@ -223,7 +248,133 @@ async function resetAlleTexte() {
     editItem = null;
     reapplyBausteinTexte();
     renderResults();
+    renderEigeneListe();
     showToast('Standardtexte wiederhergestellt', 'success');
+}
+
+/* --- Übersicht „Eigene Textbausteine“ (Einstellungen) --- */
+
+const eigeneModal = () => document.getElementById('eigeneModal');
+
+function openEigene() {
+    closeModal(DOM.settingsModal);
+    document.getElementById('eigeneNeuForm').hidden = true;
+    document.getElementById('eigeneNeuBtn').hidden = false;
+    openModal(eigeneModal());
+    renderEigeneListe();
+}
+
+function renderEigeneListe() {
+    const list = document.getElementById('eigeneListe');
+    if (!list || eigeneModal()?.hidden) return;
+    const map = getBausteinTexte();
+    const items = state.gesetzeData
+        .filter(i => i._eigen)
+        .sort((a, b) => (map[bausteinKey(b)]?.geaendert || '').localeCompare(map[bausteinKey(a)]?.geaendert || ''));
+    if (!items.length) {
+        list.innerHTML = '<li class="eigene-leer">Noch keine eigenen Textbausteine. Legen Sie einen über „Neuer Textbaustein“ oder direkt an einer Norm an.</li>';
+        return;
+    }
+    list.innerHTML = items.map(item => {
+        const std = hatStandard(item);
+        const text = BAUSTEIN_FELDER.map(f => item[f]).find(Boolean) || '(leer)';
+        return `
+        <li class="eigene-item">
+            <div class="eigene-item-head">
+                <span>${escapeHTML(normLabel(item))}</span>
+                <span class="chip chip--accent baustein-eigen">${std ? 'Geändert' : 'Neu'}</span>
+            </div>
+            <p class="eigene-item-text">${escapeHTML(text)}</p>
+            <div class="eigene-item-actions">
+                <button type="button" class="btn btn--ghost btn--sm" data-eigen-del="${escapeHTML(item.id)}">${std ? 'Standard wiederherstellen' : 'Löschen'}</button>
+                <button type="button" class="btn btn--ghost btn--sm" data-eigen-edit="${escapeHTML(item.id)}">Bearbeiten</button>
+            </div>
+        </li>`;
+    }).join('');
+}
+
+async function deleteEigene(id) {
+    const item = state.gesetzeData.find(i => i.id === id);
+    if (!item) return;
+    const std = hatStandard(item);
+    const ok = await confirmDialog({
+        title: std ? 'Standardtext wiederherstellen?' : 'Textbaustein löschen?',
+        text: normLabel(item), okLabel: std ? 'Wiederherstellen' : 'Löschen', danger: true
+    });
+    if (!ok) return;
+    try { await resetBausteinText(item); } catch { showToast('Zurücksetzen fehlgeschlagen', 'error'); return; }
+    editItem = item;
+    afterBausteinChange(std ? 'Standardtext wiederhergestellt' : 'Textbaustein gelöscht');
+}
+
+/* Auswahl Gesetz → Paragraf → Absatz für „Neuer Textbaustein“ */
+const optionen = (pairs, leer) =>
+    `<option value="">${leer}</option>` + pairs.map(([v, t]) => `<option value="${escapeHTML(v)}">${escapeHTML(t)}</option>`).join('');
+
+function fillNeuGesetz() {
+    const laws = new Map();
+    for (const i of state.gesetzeData) if (i.gesetzKuerzel && !laws.has(i.gesetzKuerzel)) laws.set(i.gesetzKuerzel, `${i.gesetzKuerzel} — ${i.gesetzName || i.gesetzKuerzel}`);
+    const sel = document.getElementById('eigeneGesetz');
+    const prev = sel.value || DOM.lawFilter?.value || '';
+    sel.innerHTML = optionen([...laws], 'Gesetz wählen …');
+    sel.value = laws.has(prev) ? prev : '';
+    fillNeuParagraf();
+}
+
+function fillNeuParagraf() {
+    const law = document.getElementById('eigeneGesetz').value;
+    const paras = new Map();
+    for (const i of state.gesetzeData) {
+        if (law && i.gesetzKuerzel === law && i.paragraf && !paras.has(i.paragraf))
+            paras.set(i.paragraf, i.titel && !i.titel.startsWith(i.paragraf) ? `${i.paragraf} — ${i.titel}` : i.paragraf);
+    }
+    const sel = document.getElementById('eigeneParagraf');
+    sel.innerHTML = optionen([...paras], law ? 'Paragraf wählen …' : '—');
+    sel.disabled = !law;
+    fillNeuAbsatz();
+}
+
+function fillNeuAbsatz() {
+    const law = document.getElementById('eigeneGesetz').value;
+    const para = document.getElementById('eigeneParagraf').value;
+    const items = para ? state.gesetzeData.filter(i => i.gesetzKuerzel === law && i.paragraf === para) : [];
+    items.sort((a, b) => (a.absatz || '').localeCompare(b.absatz || '', 'de', { numeric: true }));
+    const sel = document.getElementById('eigeneAbsatz');
+    sel.innerHTML = optionen(items.map(i => [i.id,
+        `${i.absatz ? `Abs. ${i.absatz}` : 'ohne Absatz'}${BAUSTEIN_FELDER.some(f => i[f]) ? ' · hat Textbaustein' : ''}`]),
+        para ? 'Absatz wählen …' : '—');
+    sel.disabled = !para;
+    if (items.length === 1) sel.value = items[0].id;
+}
+
+function initEigene() {
+    document.getElementById('settingsEigeneBtn')?.addEventListener('click', openEigene);
+    document.getElementById('eigeneNeuBtn')?.addEventListener('click', e => {
+        e.currentTarget.hidden = true;
+        const form = document.getElementById('eigeneNeuForm');
+        form.hidden = false;
+        fillNeuGesetz();
+        form.elements.gesetz.focus();
+    });
+    document.getElementById('eigeneNeuAbbrechen')?.addEventListener('click', () => {
+        document.getElementById('eigeneNeuForm').hidden = true;
+        const btn = document.getElementById('eigeneNeuBtn');
+        btn.hidden = false;
+        btn.focus();
+    });
+    document.getElementById('eigeneGesetz')?.addEventListener('change', fillNeuParagraf);
+    document.getElementById('eigeneParagraf')?.addEventListener('change', fillNeuAbsatz);
+    document.getElementById('eigeneNeuForm')?.addEventListener('submit', e => {
+        e.preventDefault();
+        const id = e.target.elements.absatz.value;
+        if (id) openBausteinEditor(id);
+    });
+    document.getElementById('eigeneListe')?.addEventListener('click', e => {
+        const edit = e.target.closest('[data-eigen-edit]');
+        if (edit) { openBausteinEditor(edit.dataset.eigenEdit); return; }
+        const del = e.target.closest('[data-eigen-del]');
+        if (del) deleteEigene(del.dataset.eigenDel);
+    });
 }
 
 function loadDatabase() {
@@ -625,6 +776,7 @@ function wireEvents() {
     document.getElementById('settingsDownloadBtn')?.addEventListener('click', downloadDatabase);
     document.getElementById('bausteinForm')?.addEventListener('submit', saveBausteinEditor);
     document.getElementById('bausteinResetBtn')?.addEventListener('click', resetBausteinEditor);
+    initEigene();
     document.getElementById('settingsResetTexteBtn')?.addEventListener('click', () => {
         closeModal(DOM.settingsModal);
         resetAlleTexte();
@@ -766,7 +918,7 @@ function wireEvents() {
             new Set([...vorher, ...state.revisionsSchreibenListe.map(i => i.id)]).forEach(refreshNormCard);
         }
         if (keys.includes(CUSTOM_KEY)) loadDatabase();
-        else if (keys.includes(TEXTE_KEY)) { reapplyBausteinTexte(); renderResults(); }
+        else if (keys.includes(TEXTE_KEY)) { reapplyBausteinTexte(); renderResults(); renderEigeneListe(); }
     };
     kv.onChange(onExternal);
     window.addEventListener('storage', e => { if (e.key) onExternal([e.key]); });
