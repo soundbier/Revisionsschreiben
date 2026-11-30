@@ -574,6 +574,7 @@
 .bg-next { display: none; flex-direction: column; align-items: center; gap: var(--sp-2); padding: var(--sp-4); text-align: center; }
 .bg-section.is-complete .bg-next { display: flex; }
 .bg-next-msg { margin: 0; color: var(--c-text-2); font-weight: 600; }
+.bg-next .btn { max-width: 100%; white-space: normal; text-align: center; overflow-wrap: anywhere; height: auto; }
 .bg-item-actions { display: none; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--sp-2); }
 /* Bei jeder beantworteten, offenen Frage sichtbar (nicht nur der aktiven): sonst springt der Inhalt beim Fokuswechsel. */
 .bg-item.is-answered:not(.is-collapsed) .bg-item-actions { display: flex; }
