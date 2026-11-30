@@ -1,0 +1,57 @@
+name: Auto-Version-Bump
+
+# Erhöht bei jedem Push auf main die Patch-Version (x3), damit der Service-Worker-Cache
+# invalidiert wird. Wurde die Version im Push schon von Hand geändert (--minor/--major/--set),
+# gleicht scripts/bump-version.js nur alle Dateien ab.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - 'LICENSE'
+      - '.github/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-version-bump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    # Eigene Bump-Commits nicht erneut verarbeiten.
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Version erhöhen
+        run: node scripts/bump-version.js --since "${{ github.event.before }}"
+
+      - name: Daten prüfen
+        run: npm run build
+
+      - name: Commit und Push
+        run: |
+          if git diff --quiet; then
+            echo "Keine Änderung."
+            exit 0
+          fi
+          VERSION=$(node -p "require('./package.json').version")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore: Version ${VERSION} [skip ci]"
+          for i in 1 2 3 4; do
+            git push origin HEAD:main && exit 0
+            sleep $((i * 5))
+            git pull --rebase origin main
+          done
+          exit 1
