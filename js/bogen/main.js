@@ -1452,8 +1452,8 @@ function zuoBlock(id, nr, titel, sub = false) {
 
 /** Notfall-Export aller Revisionen aus dem Arbeitsspeicher (Format der App-Sicherung, dort wiederherstellbar). */
 function exportNotfall() {
-    const payload = { app: 'ArbeitsSafe', exportiert: new Date().toISOString(), data: store.sicherungsDaten() };
-    downloadJSON(payload, `arbeitssafe-revisionen-${new Date().toISOString().slice(0, 10)}.json`);
+    const payload = { app: 'Aufsicht+', exportiert: new Date().toISOString(), data: store.sicherungsDaten() };
+    downloadJSON(payload, `aufsicht-plus-revisionen-${new Date().toISOString().slice(0, 10)}.json`);
 }
 
 /** Wirksame Zuordnung als Datei (ersetzt src/data/bausteine-zuordnung.json als neuen Standard für alle). */

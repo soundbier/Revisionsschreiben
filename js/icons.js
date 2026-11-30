@@ -1,5 +1,5 @@
 /**
- * ArbeitsSafe Icon-Registry
+ * Aufsicht+ Icon-Registry
  * Feather-artige Strichzeichnungen als Pfad-Fragmente.
  * `icon(name, size)` liefert fertiges SVG-Markup.
  */

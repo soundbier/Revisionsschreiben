@@ -1,5 +1,5 @@
 {
-  "name": "arbeitssafe",
+  "name": "aufsicht-plus",
   "version": "2.1.60",
   "private": true,
   "description": "PWA für Revisionsschreiben im Arbeitsschutz (ohne Build-Tooling, keine Abhängigkeiten)",

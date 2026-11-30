@@ -10,7 +10,7 @@ const DATA_KEYS = [...BIG_KEYS.filter(k => k !== 'arbeitsSafe_customCsv'), 'arbe
 async function exportAll() {
     const data = await rohDaten();
     downloadBlob(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }),
-        `arbeitssafe-notfall-${new Date().toISOString().slice(0, 10)}.json`);
+        `aufsicht-plus-notfall-${new Date().toISOString().slice(0, 10)}.json`);
 }
 
 /** Arbeitsdaten auch aus IndexedDB entfernen (unabhängig davon, ob der Start bis dorthin kam); höchstens 3 s warten. */

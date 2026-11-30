@@ -443,9 +443,9 @@ function wireBackup() {
     document.getElementById('exportBackupBtn')?.addEventListener('click', () => {
         flushState();
         const data = kv.alleDaten();
-        const payload = { app: 'ArbeitsSafe', version: APP_VERSION, exportiert: new Date().toISOString(), data };
+        const payload = { app: 'Aufsicht+', version: APP_VERSION, exportiert: new Date().toISOString(), data };
         downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }),
-            `arbeitssafe-sicherung-${new Date().toISOString().slice(0, 10)}.json`);
+            `aufsicht-plus-sicherung-${new Date().toISOString().slice(0, 10)}.json`);
         showToast('Sicherung heruntergeladen', 'success');
     });
 
@@ -458,9 +458,9 @@ function wireBackup() {
         let payload;
         try {
             payload = JSON.parse(await file.text());
-            if (payload?.app !== 'ArbeitsSafe' || !isObj(payload.data)) throw new Error('Format');
+            if (!['Aufsicht+', 'ArbeitsSafe'].includes(payload?.app) || !isObj(payload.data)) throw new Error('Format');
         } catch {
-            showToast('Keine gültige ArbeitsSafe-Sicherung', 'error');
+            showToast('Keine gültige Aufsicht+-Sicherung', 'error');
             return;
         }
         const all = Object.keys(payload.data);
@@ -853,8 +853,8 @@ function showUpdateDone() {
     const modal = document.getElementById('updateDoneModal');
     if (!modal) return false;
     document.getElementById('updateDoneText').textContent = from === APP_VERSION
-        ? `ArbeitsSafe ${APP_VERSION} wurde neu geladen.`
-        : `ArbeitsSafe wurde von Version ${from} auf ${APP_VERSION} aktualisiert.`;
+        ? `Aufsicht+ ${APP_VERSION} wurde neu geladen.`
+        : `Aufsicht+ wurde von Version ${from} auf ${APP_VERSION} aktualisiert.`;
     openModal(modal);
     return true;
 }
