@@ -112,7 +112,7 @@
                 </button>
                 <button type="button" class="bg-pager-label js-sections" id="bgPagerLabel" aria-haspopup="dialog" aria-controls="bgSections" title="Abschnitt wählen"></button>
                 <button type="button" class="btn btn--ghost bg-pager-offen js-naechste-offene" id="bgOffenBtn" title="Nächste offene Frage" aria-label="Nächste offene Frage">
-                    <span class="js-icon" data-icon="chevronsDown"></span> <span class="bg-pager-text">Offene</span>
+                    <span class="js-icon" data-icon="chevronsDown"></span> <span class="bg-pager-text bg-pager-text--keep">Offene</span>
                 </button>
                 <button type="button" class="btn btn--primary" id="bgNextBtn">
                     <span class="bg-pager-text">Weiter</span> <span class="js-icon" data-icon="arrowDown"></span>
@@ -129,8 +129,9 @@
                     </div>
                     <div class="bg-section-tags" id="bgAuswertungMeta"></div>
                     <div id="bgAbschluss"></div>
-                    <div class="bg-rev-list" id="bgAuswertung"></div>
-                    <p class="bg-hint">Aufgeführt sind Antworten „Nein“, Ampel gelb/rot, Mängel in Zusatzangaben sowie alle Punkte mit Bemerkung. Abgewählte Abschnitte sind ausgeschlossen.</p>
+                    <details class="bg-ausw-opts">
+                        <summary>Anzeige &amp; Kriterien</summary>
+                        <p class="bg-hint">Aufgeführt sind Antworten „Nein“, Ampel gelb/rot, Mängel in Zusatzangaben sowie alle Punkte mit Bemerkung. Abgewählte Abschnitte sind ausgeschlossen.</p>
                     <label class="switch-row" for="bgRundgangNein">
                         <span class="switch-text">
                             <span class="switch-title">Rundgang: „Nein“ einbeziehen</span>
@@ -141,7 +142,12 @@
                             <span class="track" aria-hidden="true"></span>
                         </span>
                     </label>
+                    </details>
+                    <div class="bg-rev-list" id="bgAuswertung"></div>
                 </div>
+            </div>
+            <div class="bg-kb-next" id="bgKbNext">
+                <button type="button" class="btn btn--primary btn--sm" id="bgKbNextBtn">Nächstes Feld <span class="js-icon" data-icon="arrowDown"></span></button>
             </div>
             <div class="bg-ausw-foot">
                 <button type="button" class="btn btn--primary js-to-draft" id="bgToDraftBtn" disabled>
