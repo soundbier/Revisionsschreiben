@@ -1184,6 +1184,7 @@ function renderAuswertung() {
     const list = gefilterteBefunde(opts);
     DOM.abschluss.innerHTML = abschlussTemplate(abschlussPruefung(ui.def, ui.rev, opts));
     updateAuswertungMeta(list);
+    document.body.classList.toggle('fs-open', !!ui.fsOffen);
     DOM.auswertung.innerHTML = list.length
         ? befundeNachAbschnitt(list)
         : ui.mangelFilter !== 'alle'
