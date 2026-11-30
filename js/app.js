@@ -878,7 +878,7 @@ function wireEvents() {
         // Immer nachfragen – unabhängig von „Sicherheitsabfragen bei Löschen“.
         const ok = await confirmDialog({
             title: 'Alle Daten löschen?',
-            text: 'Alle lokal gespeicherten Daten (Entwurf, Revisionen, Einstellungen) werden unwiderruflich gelöscht.',
+            text: 'Alle lokal gespeicherten Daten (Entwurf, Revisionen, eigene Textbausteine und CSV, Einstellungen) werden unwiderruflich gelöscht.',
             okLabel: 'Endgültig löschen',
             danger: true
         });
