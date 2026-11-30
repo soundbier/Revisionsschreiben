@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Revisionsbogen · ArbeitsSafe</title>
+    <meta name="description" content="Revisionsbogen für die Betriebsbegehung – offline nutzbar, alle Daten bleiben lokal.">
+
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#131c2e" media="(prefers-color-scheme: dark)">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css?v=2.1.60">
+    <link rel="stylesheet" href="css/bogen.css?v=2.1.60">
+    <script src="js/boot.js?v=2.1.60"></script>
+    <link rel="modulepreload" href="js/ui.js">
+    <link rel="modulepreload" href="js/icons.js">
+    <link rel="modulepreload" href="js/data.js">
+    <link rel="modulepreload" href="js/gesetze.js">
+    <link rel="modulepreload" href="js/appearance.js">
+    <link rel="modulepreload" href="js/bogen/render.js">
+    <link rel="modulepreload" href="js/bogen/schema.js">
+    <link rel="modulepreload" href="js/bogen/store.js">
+    <link rel="modulepreload" href="js/bogen/progress.js">
+    <link rel="modulepreload" href="js/bogen/auswertung.js">
+    <link rel="modulepreload" href="js/bogen/bausteine.js">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/img-192x192.png">
+    <link rel="apple-touch-icon" href="icons/img-192x192.png">
+</head>
+<body class="bogen-page">
+
+<div class="bg-shell">
+
+    <header class="app-header">
+        <a class="icon-btn" href="index.html" title="Zurück zur Datenbank" aria-label="Zurück zur Datenbank">
+            <span class="js-icon" data-icon="bookOpen"></span>
+        </a>
+        <div class="brand bg-brand">
+            <span class="brand-name" id="bgHeadTitle">Revisionsbogen</span>
+            <span class="bg-head-sub" id="bgHeadSub" hidden></span>
+        </div>
+        <span class="bg-save-state" id="bgSaveState" aria-live="polite"></span>
+    </header>
+
+    <div class="bg-error-banner" id="bgErrorBanner" role="alert" hidden></div>
+    <div class="bg-error-banner bg-save-banner" id="bgSaveBanner" role="alert" hidden>
+        <span>Speichern fehlgeschlagen – Eingaben sind nur noch in diesem Fenster vorhanden. Bitte exportieren und das Fenster nicht schließen.</span>
+        <span class="bg-save-banner-actions">
+            <button type="button" class="btn btn--sm btn--ghost js-save-retry">Erneut versuchen</button>
+            <button type="button" class="btn btn--sm btn--danger-solid js-save-export">Revisionen exportieren</button>
+        </span>
+    </div>
+
+    <main class="bg-main">
+
+        <!-- Ansicht: Revisionen -->
+        <section class="bg-view" data-route="#revisionen" aria-label="Revisionen">
+            <div class="scroll-area bg-scroll">
+                <div class="bg-container">
+                    <div class="bg-list-head">
+                        <h2>Revisionen</h2>
+                        <button type="button" class="btn btn--primary" id="bgNewBtn">
+                            <span class="js-icon" data-icon="plus"></span> Neue Revision
+                        </button>
+                    </div>
+                    <p class="draft-hint">Alle Revisionen werden ausschließlich lokal auf diesem Gerät gespeichert.</p>
+                    <div class="bg-retention" id="bgRetention" role="status" hidden></div>
+                    <div class="bg-rev-list" id="bgRevList"></div>
+                    <p class="legal-links bg-legal">
+                        <a href="datenschutz.html">Datenschutzerklärung</a>
+                        <a href="impressum.html">Impressum</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ansicht: Erfassen -->
+        <section class="bg-view" data-route="#erfassen" aria-label="Bogen erfassen">
+            <div class="bg-overall" id="bgOverall"></div>
+            <div class="bg-sections" id="bgSections" role="dialog" aria-labelledby="bgSheetTitle">
+                <div class="bg-sheet-head">
+                    <div class="bg-sheet-title">
+                        <strong id="bgSheetTitle">Abschnitte</strong>
+                        <span id="bgSheetOverall"></span>
+                    </div>
+                    <button type="button" class="icon-btn js-sheet-close" aria-label="Abschnittsauswahl schließen">
+                        <span class="js-icon" data-icon="x"></span>
+                    </button>
+                </div>
+                <nav class="bg-sectionbar" id="bgSectionBar" aria-label="Abschnitte"></nav>
+                <div class="bg-sheet-foot">
+                    <button type="button" class="btn btn--primary js-naechste-offene">
+                        <span class="js-icon" data-icon="arrowDown"></span> Nächste offene Frage
+                    </button>
+                    <div class="bg-sheet-links">
+                        <a class="btn btn--ghost" href="#revisionen">
+                            <span class="js-icon" data-icon="inbox"></span> Alle Revisionen
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-sheet-backdrop" id="bgSheetBackdrop" hidden></div>
+            <div class="scroll-area bg-scroll" id="bgFormScroll">
+                <div class="bg-container" id="bgForm"></div>
+            </div>
+            <div class="bg-pager">
+                <button type="button" class="btn btn--ghost" id="bgPrevBtn">
+                    <span class="js-icon" data-icon="arrowUp"></span> <span class="bg-pager-text">Zurück</span>
+                </button>
+                <button type="button" class="bg-pager-label js-sections" id="bgPagerLabel" aria-haspopup="dialog" aria-controls="bgSections" title="Abschnitt wählen"></button>
+                <button type="button" class="btn btn--ghost bg-pager-offen js-naechste-offene" id="bgOffenBtn" title="Nächste offene Frage" aria-label="Nächste offene Frage">
+                    <span class="js-icon" data-icon="chevronsDown"></span> <span class="bg-pager-text">Offene</span>
+                </button>
+                <button type="button" class="btn btn--primary" id="bgNextBtn">
+                    <span class="bg-pager-text">Weiter</span> <span class="js-icon" data-icon="arrowDown"></span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Ansicht: Auswertung -->
+        <section class="bg-view" data-route="#auswertung" aria-label="Abschlussbesprechung">
+            <div class="scroll-area bg-scroll">
+                <div class="bg-container">
+                    <div class="bg-list-head">
+                        <h2>Abschlussbesprechung</h2>
+                    </div>
+                    <div class="bg-section-tags" id="bgAuswertungMeta"></div>
+                    <div id="bgAbschluss"></div>
+                    <div class="bg-rev-list" id="bgAuswertung"></div>
+                    <p class="bg-hint">Aufgeführt sind Antworten „Nein“, Ampel gelb/rot, Mängel in Zusatzangaben sowie alle Punkte mit Bemerkung. Abgewählte Abschnitte sind ausgeschlossen.</p>
+                    <label class="switch-row" for="bgRundgangNein">
+                        <span class="switch-text">
+                            <span class="switch-title">Rundgang: „Nein“ einbeziehen</span>
+                            <span class="switch-hint">Im Rundgang bedeutet „Nein“: im Betrieb nicht vorhanden</span>
+                        </span>
+                        <span class="switch">
+                            <input type="checkbox" id="bgRundgangNein">
+                            <span class="track" aria-hidden="true"></span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+            <div class="bg-ausw-foot">
+                <button type="button" class="btn btn--primary js-to-draft" id="bgToDraftBtn" disabled>
+                    <span class="js-icon" data-icon="fileText"></span> In Entwurf übernehmen <span id="bgToDraftN">(0)</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Ansicht: Zuordnung Textbausteine (über Einstellungen erreichbar) -->
+        <section class="bg-view" data-route="#zuordnung" aria-label="Textbausteine zuordnen">
+            <div class="scroll-area bg-scroll">
+                <div class="bg-container">
+                    <div class="bg-list-head">
+                        <h2>Textbausteine zuordnen</h2>
+                    </div>
+                    <p class="bg-hint">Ordnen Sie den Fragen Textbausteine aus der Datenbank zu. Beim Übernehmen einer Feststellung werden Feststellung, Rechtsgrundlage (Wortlaut) und Maßnahme damit vorbelegt. Eine Standard-Zuordnung ist bereits hinterlegt; eigene Änderungen (gestrichelt markiert) gelten nur auf diesem Gerät.</p>
+                    <div class="bg-rev-list" id="bgZuordnung"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <nav class="bg-nav" aria-label="Revisionsbogen-Navigation">
+        <a class="bg-nav-item" href="#revisionen" data-route="#revisionen">
+            <span class="nav-icon js-icon" data-icon="inbox" data-size="22"></span>
+            <span>Revisionen</span>
+        </a>
+        <a class="bg-nav-item" href="#erfassen" data-route="#erfassen">
+            <span class="nav-icon js-icon" data-icon="fileText" data-size="22"></span>
+            <span>Erfassen</span>
+        </a>
+        <a class="bg-nav-item" href="#auswertung" data-route="#auswertung">
+            <span class="nav-icon js-icon" data-icon="checkSquare" data-size="22"></span>
+            <span>Auswertung</span>
+        </a>
+    </nav>
+</div>
+
+<div class="modal" id="bgPickModal" hidden role="dialog" aria-modal="true" aria-labelledby="bgPickTitle">
+    <div class="modal-card">
+        <div class="modal-head">
+            <h2 id="bgPickTitle">Textbaustein wählen</h2>
+            <button type="button" class="icon-btn" data-close-pick aria-label="Schließen">
+                <span class="js-icon" data-icon="x"></span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <input type="search" class="input" id="bgPickSearch" placeholder="Gesetz, Paragraf oder Stichwort …" autocomplete="off" spellcheck="false" aria-label="Textbausteine durchsuchen">
+            <div class="bg-pick-list" id="bgPickList"></div>
+        </div>
+    </div>
+</div>
+
+<div class="toast-stack" id="toastStack" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/bogen/main.js?v=2.1.60"></script>
+</body>
+</html>

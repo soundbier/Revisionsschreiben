@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Datenschutzerklärung · ArbeitsSafe</title>
+    <meta name="description" content="Datenschutzerklärung von ArbeitsSafe – alle Eingaben bleiben lokal auf Ihrem Gerät.">
+
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#131c2e" media="(prefers-color-scheme: dark)">
+
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css?v=2.1.60">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/img-192x192.png">
+    <link rel="apple-touch-icon" href="icons/img-192x192.png">
+</head>
+<body class="legal-page">
+
+<header class="app-header">
+    <a class="icon-btn" id="backLink" href="index.html" title="Zurück zur App" aria-label="Zurück zur App">
+        <svg class="icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"/></svg>
+    </a>
+    <div class="brand">
+        <span class="brand-mark" aria-hidden="true">AS</span>
+        <span class="brand-name">ArbeitsSafe</span>
+    </div>
+</header>
+
+<main class="legal-main">
+    <article class="legal-doc">
+        <header>
+            <h1>Datenschutzerklärung</h1>
+            <p class="legal-stand">Stand: Oktober 2026</p>
+        </header>
+
+        <section>
+            <h2>1. Verantwortlicher</h2>
+            <p>Lukas Gehrke, Methfesselstr. 1, 37581 Bad Gandersheim, E-Mail: <a href="mailto:LukasGehrke@gmx.de">LukasGehrke@gmx.de</a></p>
+        </section>
+
+        <section>
+            <h2>2. Grundsatz: lokale Verarbeitung</h2>
+            <p>ArbeitsSafe ist eine clientseitige Web-App (Progressive Web App). Ihre Auswahl, Eingaben, erstellten Entwürfe und Revisionsbögen werden ausschließlich im Speicher Ihres Browsers auf Ihrem eigenen Gerät abgelegt. Es findet keine Übertragung dieser Inhalte an den Betreiber oder sonstige Server statt; der Betreiber hat darauf keinen Zugriff.</p>
+        </section>
+
+        <section>
+            <h2>3. Welche Daten auf Ihrem Gerät gespeichert werden</h2>
+            <p>Im lokalen Speicher des Browsers (<code>localStorage</code> und <code>IndexedDB</code>; Entwurf, Revisionsbögen und eine eigene Gesetzesdatenbank liegen in IndexedDB):</p>
+            <ul>
+                <li>Einstellungen (Design, Schriftgröße, Exportformat, Aufbewahrungsfrist u. Ä.)</li>
+                <li>Ihr Entwurf (die zusammengestellte Punkteliste) inklusive der von Ihnen eingegebenen oder bearbeiteten Texte</li>
+                <li>Ihre Revisionsbögen (Kopfdaten, Antworten, Bemerkungen und markierte Feststellungen)</li>
+                <li>die Zuordnung von Textbausteinen zu den Fragen des Revisionsbogens</li>
+                <li>die Bestätigung der Nutzungshinweise</li>
+            </ul>
+            <p>Im Cache-Speicher des Service Workers liegen die Programmdateien der App (HTML, CSS, JavaScript, Gesetzesdatenbank, Bogendefinition), damit sie auch ohne Internetverbindung startet. Dieser Speicher enthält keine personenbezogenen Daten.</p>
+        </section>
+
+        <section>
+            <h2>4. Rechtsgrundlage für die Speicherung auf Ihrem Gerät</h2>
+            <p>Das Speichern und Auslesen dieser Informationen auf Ihrem Gerät ist unbedingt erforderlich, um die von Ihnen ausdrücklich gewünschten Funktionen bereitzustellen: die Offline-Nutzung sowie das Speichern von Entwurf, Revisionsbögen und Einstellungen. Eine Einwilligung ist dafür nicht erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+        </section>
+
+        <section>
+            <h2>5. Speicherdauer und Löschung</h2>
+            <p>Lokale Daten bleiben gespeichert, bis Sie sie löschen:</p>
+            <ul>
+                <li>Revisionen löschen Sie einzeln im Revisionsbogen. Dabei werden auch die daraus in den Entwurf übernommenen Punkte entfernt.</li>
+                <li>In den Einstellungen legen Sie eine Aufbewahrungsfrist fest (30, 90, 180 oder 365 Tage; voreingestellt sind 90 Tage). Revisionen, die länger nicht geändert wurden, zeigt der Revisionsbogen zur Löschung an.</li>
+                <li>„Alle lokalen Daten löschen“ (Einstellungen) entfernt sämtliche Daten der App aus diesem Browser.</li>
+            </ul>
+            <p>Außerdem können Sie die Websitedaten jederzeit über die Einstellungen Ihres Browsers löschen. Zu Server-Logfiles siehe Abschnitt 8.</p>
+        </section>
+
+        <section>
+            <h2>6. Eigene Inhalte, hochgeladene CSV-Dateien und Export</h2>
+            <p>Eine von Ihnen hochgeladene CSV-Datei wird ausschließlich lokal im Browser verarbeitet, nicht gespeichert und nicht an den Betreiber übertragen. Enthalten Ihre eigene Datei oder von Ihnen erfasste Texte (z. B. „Mangel vorgefunden“) personenbezogene Daten Dritter – etwa Namen von Beschäftigten oder gesundheitsbezogene Angaben zu einem Vorfall –, werden <strong>Sie selbst</strong> hierfür datenschutzrechtlich verantwortlich (Art. 4 Nr. 7 DSGVO). Bitte verzichten Sie nach Möglichkeit auf Namen und besondere Kategorien personenbezogener Daten (Art. 9 DSGVO) in den Texten und beachten Sie einschlägige Verschwiegenheitspflichten.</p>
+            <p>Kopieren oder exportieren Sie Inhalte (Zwischenablage, Word- oder Textdatei), verlassen diese die App. Für ihre weitere Verwendung sind Sie verantwortlich.</p>
+        </section>
+
+        <section>
+            <h2>7. Rechtschreibprüfung des Browsers</h2>
+            <p>Manche Browser bieten eine erweiterte Rechtschreibprüfung an, die eingegebenen Text zur Prüfung an den Browser-Hersteller sendet (z. B. die „Erweiterte Rechtschreibprüfung“ in Google Chrome oder Microsoft Editor in Microsoft Edge). Darauf hat der Betreiber keinen Einfluss. In den einzeiligen Eingabefeldern des Revisionsbogens – etwa für Namen und Kontaktdaten – ist die Rechtschreibprüfung deshalb abgeschaltet. Für Freitexte können Sie sie in den Einstellungen abschalten.</p>
+            <p><strong>Spracheingabe:</strong> Im Revisionsbogen können Bemerkungen optional diktiert werden. Dafür nutzt die App die Spracherkennung Ihres Browsers (Web Speech API). Je nach Browser wird die Aufnahme dabei an den Browser-Hersteller übertragen und dort verarbeitet (z. B. Google bei Chrome, Apple bei Safari, Microsoft bei Edge). Der Betreiber erhält die Aufnahme nicht. Die Funktion wird erst nach Ihrer Bestätigung und nur durch Antippen des Mikrofon-Buttons aktiv; diktieren Sie bitte keine Namen oder sonstigen personenbezogenen Daten.</p>
+        </section>
+
+        <section>
+            <h2>8. Hosting und Server-Logfiles</h2>
+            <p>Die App wird über Cloudflare Pages bereitgestellt, einen Dienst der Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA. Beim Aufruf der App und bei der Suche nach Aktualisierungen verarbeitet Cloudflare technisch bedingt Zugriffsdaten (u. a. IP-Adresse, Datum und Uhrzeit, abgerufene Datei, Browserkennung), um die Dateien auszuliefern und den Dienst vor Angriffen zu schützen. Rechtsgrundlage ist das berechtigte Interesse an einem sicheren und funktionsfähigen Betrieb (Art. 6 Abs. 1 lit. f DSGVO).</p>
+            <p>Cloudflare verarbeitet diese Daten als Auftragsverarbeiter auf Grundlage seines Auftragsverarbeitungsvertrags (Data Processing Addendum, Art. 28 DSGVO). Dabei können Daten in die USA übermittelt werden. Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert, für das ein Angemessenheitsbeschluss der Europäischen Kommission besteht (Art. 45 DSGVO). Die Server-Logfiles löscht Cloudflare nach eigenen Fristen. Weitere Informationen: <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Cloudflare</a>.</p>
+        </section>
+
+        <section>
+            <h2>9. Cookies, Tracking, Drittanbieter</h2>
+            <p>Die App setzt keine Cookies und bindet keine Tracking- oder Analyse-Dienste ein. Es erfolgt keine Einbindung von Drittanbieter-Inhalten wie externen Schriftarten oder Skripten.</p>
+        </section>
+
+        <section>
+            <h2>10. Ihre Rechte</h2>
+            <p>Ihnen stehen die Rechte auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21) zu. Da lokal gespeicherte Inhalte ausschließlich auf Ihrem Gerät liegen, setzen Sie diese Rechte in der Regel selbst um (z. B. über „Alle lokalen Daten löschen“). Für Anfragen zu serverseitigen Verarbeitungen wenden Sie sich an den Verantwortlichen (Kontakt oben). Zudem steht Ihnen ein Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde zu (Art. 77 DSGVO).</p>
+        </section>
+
+        <section>
+            <h2>11. Automatisierte Entscheidungsfindung</h2>
+            <p>Es findet keine automatisierte Entscheidungsfindung einschließlich Profiling statt.</p>
+        </section>
+    </article>
+</main>
+
+<footer class="legal-foot">
+    <a href="index.html">Zur App</a>
+    <a href="bogen.html">Revisionsbogen</a>
+    <a href="impressum.html">Impressum</a>
+</footer>
+
+<script type="module" src="js/legal.js?v=2.1.60"></script>
+</body>
+</html>

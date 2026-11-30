@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "zuordnung": {
+    "b1_1": [
+      "ArbSchG|§ 13|2|Verantwortliche Personen"
+    ],
+    "b1_2": [
+      "ArbSchG|§ 13|2|Verantwortliche Personen"
+    ],
+    "b1_3": [
+      "ArbSchG|§ 4||Allgemeine Grundsätze"
+    ],
+    "b6": [
+      "ArbSchG|§ 8|2|Zusammenarbeit mehrerer Arbeitgeber"
+    ],
+    "b7": [
+      "ArbSchG|§ 12|2|Unterweisung"
+    ],
+    "b2_1": [
+      "ASiG|§ 5|1|Bestellung von Fachkräften für Arbeitssicherheit",
+      "DGUV V2|§ 5||Bericht"
+    ],
+    "b2_1_p1": [
+      "ASiG|§ 5|1|Bestellung von Fachkräften für Arbeitssicherheit"
+    ],
+    "b2_1_p5": [
+      "DGUV V2|§ 5||Bericht"
+    ],
+    "b2_sibe": [
+      "DGUV V1|§ 20|1|Bestellung und Aufgaben von Sicherheitsbeauftragten"
+    ],
+    "b2_2": [
+      "ASiG|§ 2|1|Bestellung von Betriebsärzten"
+    ],
+    "b2_2_p1": [
+      "ASiG|§ 2|1|Bestellung von Betriebsärzten"
+    ],
+    "b2_3": [
+      "ASiG|§ 11||Arbeitsschutzausschuß"
+    ],
+    "b5_1_eh": [
+      "ArbSchG|§ 10|1|Erste Hilfe und sonstige Notfallmaßnahmen"
+    ],
+    "b5_1_bsh": [
+      "ArbSchG|§ 10|2|Erste Hilfe und sonstige Notfallmaßnahmen"
+    ],
+    "b3_1_unterweisung": [
+      "ArbSchG|§ 12|1|Unterweisung",
+      "ArbStättV|§ 6|1|Unterweisung der Beschäftigten"
+    ],
+    "b3_1_betriebsanweisung": [
+      "BetrSichV|§ 12|2|Unterweisung und besondere Beauftragung von Beschäftigten"
+    ],
+    "pf_terminverfolgung": [
+      "BetrSichV|§ 14|2|Prüfung von Arbeitsmitteln"
+    ],
+    "gs_verzeichnis": [
+      "GefStoffV|§ 6|12|Informationsermittlung und Gefährdungsbeurteilung"
+    ],
+    "gs_sdb": [
+      "GefStoffV|§ 14|1|Unterrichtung und Unterweisung der Beschäftigten"
+    ],
+    "gs_ba": [
+      "GefStoffV|§ 14|1|Unterrichtung und Unterweisung der Beschäftigten"
+    ],
+    "gs_unterweisung": [
+      "GefStoffV|§ 14|2|Unterrichtung und Unterweisung der Beschäftigten"
+    ],
+    "gs_unterweisung_doku": [
+      "GefStoffV|§ 14|2|Unterrichtung und Unterweisung der Beschäftigten"
+    ],
+    "c_gb_vorhanden": [
+      "ArbSchG|§ 5|1|Beurteilung der Arbeitsbedingungen",
+      "GefStoffV|§ 7|1|Grundpflichten"
+    ],
+    "c1_1": [
+      "ArbStättV|§ 3|2|Gefährdungsbeurteilung"
+    ],
+    "c1_1_p1": [
+      "ArbStättV|§ 3|2|Gefährdungsbeurteilung"
+    ],
+    "c1_1_p2": [
+      "ASiG|§ 6||Aufgaben der Fachkräfte für Arbeitssicherheit – Beteiligung an der Gefährdungsbeurteilung"
+    ],
+    "c1_1_p3": [
+      "ArbSchG|§ 13|2|Verantwortliche Personen"
+    ],
+    "c2_1": [
+      "ArbSchG|§ 5|3|Beurteilung der Arbeitsbedingungen"
+    ],
+    "c2_1_p1": [
+      "ArbSchG|§ 5|3|Beurteilung der Arbeitsbedingungen"
+    ],
+    "c2_2": [
+      "ArbSchG|§ 4||Allgemeine Grundsätze – Stand der Technik",
+      "ArbSchG|§ 4||Allgemeine Grundsätze – Rangfolge der Maßnahmen"
+    ],
+    "c2_2_p1": [
+      "ArbSchG|§ 4||Allgemeine Grundsätze – Stand der Technik"
+    ],
+    "c2_2_p2": [
+      "ArbSchG|§ 4||Allgemeine Grundsätze – Rangfolge der Maßnahmen"
+    ],
+    "c2_3": [
+      "Sammelsurium|§ 5||Schwangere Personen",
+      "JArbSchG|§ 28a||Beurteilung der Arbeitsbedingungen",
+      "ArbSchG|§ 5|3|Beurteilung der Arbeitsbedingungen – psychische Belastung"
+    ],
+    "c2_3_p1": [
+      "Sammelsurium|§ 5||Schwangere Personen"
+    ],
+    "c2_3_p2": [
+      "JArbSchG|§ 28a||Beurteilung der Arbeitsbedingungen"
+    ],
+    "c2_3_p3": [
+      "ArbSchG|§ 5|3|Beurteilung der Arbeitsbedingungen – psychische Belastung"
+    ],
+    "c4": [
+      "ArbSchG|§ 6|1|Dokumentation",
+      "ArbStättV|§ 3|3|Gefährdungsbeurteilung"
+    ],
+    "c4_p1": [
+      "ArbStättV|§ 3|3|Gefährdungsbeurteilung"
+    ],
+    "c4_p2": [
+      "ArbSchG|§ 6|1|Dokumentation"
+    ],
+    "c4_p3": [
+      "ArbSchG|§ 6|1|Dokumentation"
+    ],
+    "c6_ap1": [
+      "ArbSchG|§ 5|3|Beurteilung der Arbeitsbedingungen"
+    ],
+    "c6_ap2": [
+      "ArbSchG|§ 5|3|Beurteilung der Arbeitsbedingungen"
+    ],
+    "rg_fluchtwege": [
+      "Sammelsurium|§ 2||Notausgangsbeschilderung",
+      "ArbStättV|§ 4|4|Besondere Anforderungen an das Betreiben von Arbeitsstätten"
+    ],
+    "rg_feuerloescher": [
+      "ArbStättV|§ 4|3|Besondere Anforderungen an das Betreiben von Arbeitsstätten",
+      "Sammelsurium|§ 7||Maßnahmen gegen Brände"
+    ],
+    "rg_tore": [
+      "BetrSichV|§ 14|2|Prüfung von Arbeitsmitteln"
+    ],
+    "rg_stapler": [
+      "BetrSichV|§ 14|2|Prüfung von Arbeitsmitteln"
+    ],
+    "rg_kraene": [
+      "BetrSichV|§ 14|2|Prüfung von Arbeitsmitteln"
+    ],
+    "rg_absaugung": [
+      "BetrSichV|§ 14|2|Prüfung von Arbeitsmitteln",
+      "GefStoffV|§ 8|1|Allgemeine Schutzmaßnahmen"
+    ],
+    "rg_ersthilfe": [
+      "ArbStättV|§ 4|5|Besondere Anforderungen an das Betreiben von Arbeitsstätten",
+      "DGUV V1|§ 24|5|Allgemeine Pflichten des Unternehmers",
+      "DGUV V1|§ 24|6|Allgemeine Pflichten des Unternehmers"
+    ],
+    "rg_aufzuege": [
+      "BetrSichV|§ 14|2|Prüfung von Arbeitsmitteln"
+    ],
+    "rg_druckbehaelter": [
+      "BetrSichV|§ 16|1|Wiederkehrende Prüfung"
+    ],
+    "rg_rohrleitungen": [
+      "BetrSichV|§ 14|2|Prüfung von Arbeitsmitteln"
+    ],
+    "rg_lagerbehaelter": [
+      "Sammelsurium|§ 4||Gefahrstofflagerung",
+      "GefStoffV|§ 8|1|Allgemeine Schutzmaßnahmen"
+    ],
+    "rg_neue_maschinen": [
+      "BetrSichV|§ 14|1|Prüfung von Arbeitsmitteln"
+    ],
+    "c3_1": [
+      "ArbSchG|§ 3|1|Grundpflichten des Arbeitgebers"
+    ],
+    "c3_2": [
+      "ArbSchG|§ 3|1|Grundpflichten des Arbeitgebers"
+    ],
+    "c5": [
+      "ArbSchG|§ 3|1|Grundpflichten des Arbeitgebers"
+    ],
+    "b2_schluessel_as": [
+      "ArbSchG|§ 7||Übertragung von Aufgaben"
+    ],
+    "zf_aushang": [
+      "ArbZG|§ 16|1|Aushang und Arbeitszeitnachweise"
+    ],
+    "awsv_unterweisung": [
+      "AwSV|§ 44|2|Betriebsanweisung; Merkblatt"
+    ],
+    "rg_abfuellanlagen": [
+      "AwSV|§ 46|1|Überwachungs- und Prüfpflichten des Betreibers"
+    ],
+    "awsv_anlagen": [
+      "AwSV|§ 46|2|Überwachungs- und Prüfpflichten des Betreibers"
+    ],
+    "rg_anfahrschutz": [
+      "BetrSichV|§ 5|2|Anforderungen an die zur Verfügung gestellten Arbeitsmittel"
+    ],
+    "bi_genehmigung": [
+      "BImSchG|§ 4|1|Genehmigung"
+    ],
+    "bi_auflagen": [
+      "BImSchG|§ 12|1|Nebenbestimmungen zur Genehmigung"
+    ],
+    "bi_mitteilung_52b": [
+      "BImSchG|§ 15|1|Änderung genehmigungsbedürftiger Anlagen",
+      "BImSchG|§ 52b|1|Mitteilungspflichten zur Betriebsorganisation"
+    ],
+    "us_beschwerden": [
+      "BImSchG|§ 22|1|Pflichten der Betreiber nicht genehmigungsbedürftiger Anlagen"
+    ],
+    "us_sonstiges": [
+      "BImSchG|§ 22|1|Pflichten der Betreiber nicht genehmigungsbedürftiger Anlagen"
+    ],
+    "qus_schluessel": [
+      "BImSchG|§ 52b|2|Mitteilungspflichten zur Betriebsorganisation"
+    ],
+    "bf_immissionsschutz": [
+      "BImSchG|§ 53|1|Bestellung eines Betriebsbeauftragten für Immissionsschutz"
+    ],
+    "bf_berichte": [
+      "BImSchG|§ 54|2|Aufgaben"
+    ],
+    "bf_stoerfall": [
+      "BImSchG|§ 58a|1|Bestellung eines Störfallbeauftragten"
+    ],
+    "ex_dokument": [
+      "GefStoffV|§ 6|9|Informationsermittlung und Gefährdungsbeurteilung"
+    ],
+    "b4_1": [
+      "Sammelsurium|§ 11||Arbeitsmedizinische Vorsorge"
+    ],
+    "rg_ex_elektro": [
+      "Sammelsurium|§ 12||Explosionsgefährdete Bereiche"
+    ],
+    "zf_unfaelle": [
+      "Sammelsurium|§ 13||Unfallanzeige"
+    ],
+    "fa_emission": [
+      "Sammelsurium|§ 14||Kleinfeuerungsanlagen"
+    ],
+    "ab_vermeidung": [
+      "Sammelsurium|§ 15||Abfallvermeidung und -verwertung"
+    ],
+    "ab_gef_belege": [
+      "Sammelsurium|§ 16||Nachweise gefährliche Abfälle"
+    ],
+    "ab_ngef_belege": [
+      "Sammelsurium|§ 17||Gewerbliche Siedlungsabfälle"
+    ],
+    "bf_abfall": [
+      "Sammelsurium|§ 18||Abfallbeauftragter"
+    ],
+    "bf_gefahrgut": [
+      "Sammelsurium|§ 19||Gefahrgutbeauftragter"
+    ],
+    "bf_strahlenschutz": [
+      "Sammelsurium|§ 20||Strahlenschutzbeauftragter"
+    ],
+    "gs_expositionsverzeichnis": [
+      "GefStoffV|§ 10a|1|Besondere Aufzeichnungs-, Mitteilungs- und Unterrichtungspflichten bei Tätigkeiten mit krebserzeugenden, keimzellmutagenen oder reproduktionstoxischen Gefahrstoffen der Kategorie 1A oder 1B"
+    ]
+  }
+}

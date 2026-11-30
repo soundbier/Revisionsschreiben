@@ -1,0 +1,35 @@
+{
+  "name": "ArbeitsSafe",
+  "short_name": "ArbeitsSafe",
+  "description": "Ihr smarter Generator für Revisionsschreiben im Arbeitsschutz.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "/arbeitssafe/",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "de",
+  "dir": "ltr",
+  "background_color": "#f4f6f9",
+  "theme_color": "#ffffff",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "icons/img-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/img-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/img-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

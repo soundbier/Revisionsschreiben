@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light" data-density="normal">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>ArbeitsSafe</title>
+    <meta name="description" content="Generator für Revisionsschreiben im Arbeitsschutz – offline nutzbar, alle Daten bleiben lokal.">
+
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#131c2e" media="(prefers-color-scheme: dark)">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css?v=2.1.60">
+    <script src="js/boot.js?v=2.1.60"></script>
+    <link rel="modulepreload" href="js/ui.js">
+    <link rel="modulepreload" href="js/icons.js">
+    <link rel="modulepreload" href="js/data.js">
+    <link rel="modulepreload" href="js/gesetze.js">
+    <link rel="modulepreload" href="js/appearance.js">
+    <link rel="modulepreload" href="js/bogen/store.js">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/img-192x192.png">
+    <link rel="apple-touch-icon" href="icons/img-192x192.png">
+</head>
+<body>
+<a class="skip-link" href="#resultsList">Zum Inhalt springen</a>
+
+<div class="app-shell">
+
+    <!-- ================= HEADER ================= -->
+    <header class="app-header">
+        <div class="brand">
+            <span class="brand-mark" aria-hidden="true">AS</span>
+            <span class="brand-name">ArbeitsSafe</span>
+        </div>
+
+        <div class="header-actions">
+            <button type="button" id="statusBtn" class="icon-btn" title="Datenbank-Status" aria-label="Datenbank-Status">
+                <span class="js-icon" data-icon="database"></span>
+                <span class="status-dot" id="statusDot" data-status="loading"></span>
+            </button>
+
+            <button type="button" id="uploadBtn" class="icon-btn hide-mobile" title="Eigene CSV hochladen" aria-label="Eigene CSV-Datei hochladen">
+                <span class="js-icon" data-icon="upload"></span>
+            </button>
+            <input type="file" id="csvFileInput" accept=".csv,text/csv" class="visually-hidden" tabindex="-1">
+
+            <a href="bogen.html" class="icon-btn hide-mobile" title="Revisionsbogen" aria-label="Revisionsbogen öffnen">
+                <span class="js-icon" data-icon="checkSquare"></span>
+            </a>
+
+            <button type="button" id="themeBtn" class="icon-btn hide-mobile" title="Design umschalten" aria-label="Design umschalten">
+                <span class="js-icon" data-icon="moon" id="themeIcon"></span>
+            </button>
+
+            <button type="button" id="draftToggle" class="icon-btn draft-toggle" title="Entwurf anzeigen" aria-label="Entwurf anzeigen" aria-expanded="false">
+                <span class="js-icon" data-icon="fileText"></span>
+                <span class="count-badge" id="draftCountHeader" data-count="0">0</span>
+            </button>
+
+            <button type="button" id="settingsBtn" class="icon-btn" title="Einstellungen" aria-label="Einstellungen">
+                <span class="js-icon" data-icon="settings"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ================= FILTER (Sidebar / Bottom-Sheet) ================= -->
+    <aside class="filter-panel" id="filterPanel" aria-label="Filter und Auswahl">
+        <div class="sheet-grabber" aria-hidden="true"></div>
+
+        <div class="panel-head">
+            <h2>Filter</h2>
+            <button type="button" class="icon-btn filter-panel-close" id="filterCloseBtn" aria-label="Filter schließen">
+                <span class="js-icon" data-icon="x"></span>
+            </button>
+        </div>
+
+        <div class="panel-body">
+            <div class="field">
+                <label class="field-label" for="lawFilter">Gesetz</label>
+                <select class="select" id="lawFilter">
+                    <option value="">Alle Gesetze</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label class="field-label" for="paragraphFilter">Paragraf</label>
+                <select class="select" id="paragraphFilter">
+                    <option value="">Alle Paragrafen</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label class="field-label" for="absatzFilter">Absatz</label>
+                <select class="select" id="absatzFilter" disabled>
+                    <option value="">Alle Absätze</option>
+                </select>
+            </div>
+
+            <label class="switch-row" for="hasBausteinFilter">
+                <span class="switch-text">
+                    <span class="switch-title">Nur mit Textbaustein</span>
+                    <span class="switch-hint">Normen ohne Baustein ausblenden</span>
+                </span>
+                <span class="switch">
+                    <input type="checkbox" id="hasBausteinFilter">
+                    <span class="track" aria-hidden="true"></span>
+                </span>
+            </label>
+
+            <button type="button" class="btn btn--ghost btn--block" id="resetFilterBtn">
+                <span class="js-icon" data-icon="rotate"></span> Filter zurücksetzen
+            </button>
+        </div>
+
+        <div class="panel-foot">
+            <button type="button" class="btn btn--primary btn--block" id="applyFilterBtn">
+                <span id="applyFilterLabel">Ergebnisse anzeigen</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+    <main class="app-main">
+
+        <!-- Screen: Datenbank -->
+        <section class="app-screen is-active" id="screen-search" data-route="#search" aria-label="Datenbank">
+            <div class="results-toolbar">
+                <div class="search-field" id="searchField">
+                    <span class="search-icon js-icon" data-icon="search" aria-hidden="true"></span>
+                    <input type="search" class="input" id="searchInput" placeholder="Volltextsuche …"
+                           autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Volltextsuche">
+                    <button type="button" class="search-clear" id="searchClearBtn" aria-label="Suche leeren">
+                        <span class="js-icon" data-icon="x" data-size="16"></span>
+                    </button>
+                </div>
+
+                <button type="button" class="icon-btn filter-trigger" id="filterTrigger" aria-label="Filter öffnen" aria-expanded="false">
+                    <span class="js-icon" data-icon="filter"></span>
+                    <span class="count-badge" id="filterCountBadge" data-count="0">0</span>
+                </button>
+            </div>
+
+            <div class="results-meta is-hidden" id="resultsMeta">
+                <div class="results-meta-tags" id="resultsMetaTags"></div>
+                <button type="button" class="link-btn" id="metaResetBtn">Zurücksetzen</button>
+            </div>
+
+            <div class="scroll-area results-scroll" id="resultsScroll">
+                <div class="results-list" id="resultsList" aria-live="polite" aria-busy="true"></div>
+            </div>
+        </section>
+
+        <!-- Screen: Entwurf -->
+        <section class="app-screen" id="screen-document" data-route="#document" aria-label="Entwurf">
+            <div class="draft-head">
+                <div class="draft-head-titles">
+                    <h2>Entwurf</h2>
+                    <span class="chip chip--accent" id="draftCounter">0 Punkte</span>
+                    <span class="save-status" id="saveStatus" role="status" aria-live="polite"></span>
+                </div>
+                <div class="draft-head-actions">
+                    <button type="button" class="icon-btn" id="draftCloseBtn" aria-label="Entwurf schließen" hidden>
+                        <span class="js-icon" data-icon="x"></span>
+                    </button>
+                </div>
+            </div>
+            <p class="draft-hint">Hinweis: Vermeiden Sie nach Möglichkeit Namen und Gesundheitsdaten Dritter in den Texten.</p>
+
+            <div class="scroll-area draft-scroll">
+                <div class="draft-list" id="draftList"></div>
+            </div>
+
+            <div class="draft-foot">
+                <button type="button" class="btn btn--primary btn--grow" id="copyDraftBtn" disabled>
+                    <span class="js-icon" data-icon="clipboard"></span> Kopieren
+                </button>
+                <button type="button" class="btn btn--ghost" id="downloadDraftBtn" title="Als Datei speichern" aria-label="Als Datei speichern" disabled>
+                    <span class="js-icon" data-icon="download"></span>
+                </button>
+                <button type="button" class="btn btn--danger" id="clearDraftBtn" title="Entwurf leeren" aria-label="Entwurf leeren" disabled>
+                    <span class="js-icon" data-icon="trash"></span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= BOTTOM NAV (Mobile) ================= -->
+    <nav class="bottom-nav" aria-label="Hauptnavigation">
+        <a class="nav-item is-active" href="#search" data-route="#search">
+            <span class="nav-icon js-icon" data-icon="search" data-size="22"></span>
+            <span>Datenbank</span>
+        </a>
+        <a class="nav-item" href="bogen.html">
+            <span class="nav-icon js-icon" data-icon="checkSquare" data-size="22"></span>
+            <span>Revisionsbogen</span>
+        </a>
+        <a class="nav-item" href="#document" data-route="#document">
+            <span class="nav-icon js-icon" data-icon="fileText" data-size="22"></span>
+            <span>Entwurf</span>
+            <span class="count-badge" id="draftCountNav" data-count="0">0</span>
+        </a>
+    </nav>
+</div>
+
+<!-- ================= MODALS ================= -->
+
+<div class="modal" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+        <div class="modal-head">
+            <h2 id="settingsTitle">Einstellungen</h2>
+            <button type="button" class="icon-btn" data-close-modal aria-label="Schließen">
+                <span class="js-icon" data-icon="x"></span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="settings-group">
+                <span class="settings-group-title">Erscheinungsbild</span>
+                <div class="segmented" role="group" aria-label="Design">
+                    <button type="button" data-theme-choice="light" aria-pressed="false">
+                        <span class="js-icon" data-icon="sun" data-size="16"></span> Hell
+                    </button>
+                    <button type="button" data-theme-choice="dark" aria-pressed="false">
+                        <span class="js-icon" data-icon="moon" data-size="16"></span> Dunkel
+                    </button>
+                    <button type="button" data-theme-choice="system" aria-pressed="false">
+                        <span class="js-icon" data-icon="monitor" data-size="16"></span> System
+                    </button>
+                </div>
+
+                <div class="field">
+                    <span class="field-label">Schriftgröße</span>
+                    <div class="segmented" role="group" aria-label="Schriftgröße">
+                        <button type="button" data-fontsize-choice="small" aria-pressed="false">Klein</button>
+                        <button type="button" data-fontsize-choice="normal" aria-pressed="false">Standard</button>
+                        <button type="button" data-fontsize-choice="large" aria-pressed="false">Groß</button>
+                    </div>
+                </div>
+
+                <label class="switch-row" for="compactModeToggle">
+                    <span class="switch-text">
+                        <span class="switch-title">Kompakte Ansicht</span>
+                        <span class="switch-hint">Kürzere Texte, mehr Treffer pro Bildschirm</span>
+                    </span>
+                    <span class="switch">
+                        <input type="checkbox" id="compactModeToggle">
+                        <span class="track" aria-hidden="true"></span>
+                    </span>
+                </label>
+            </div>
+
+            <div class="settings-group">
+                <span class="settings-group-title">Daten</span>
+                <button type="button" class="settings-row" id="settingsDownloadBtn">
+                    <span class="js-icon" data-icon="download"></span>
+                    <span class="settings-row-text">
+                        <span>Datenbank herunterladen (CSV)</span>
+                        <span class="settings-row-sub">Zum Anpassen, z. B. in Excel – Trennzeichen „;“, UTF-8</span>
+                    </span>
+                </button>
+                <button type="button" class="settings-row" id="settingsUploadBtn">
+                    <span class="js-icon" data-icon="upload"></span>
+                    <span class="settings-row-text">
+                        <span>Bearbeitete CSV hochladen</span>
+                        <span class="settings-row-sub" id="dataSourceLabel">Standard-Datenbank</span>
+                    </span>
+                </button>
+                <button type="button" class="settings-row is-danger" id="settingsResetCsvBtn" hidden>
+                    <span class="js-icon" data-icon="rotate"></span>
+                    <span class="settings-row-text">
+                        <span>Eigene CSV verwerfen</span>
+                        <span class="settings-row-sub">Zurück zur Standard-Datenbank</span>
+                    </span>
+                </button>
+                <button type="button" class="settings-row is-danger" id="settingsResetTexteBtn" hidden>
+                    <span class="js-icon" data-icon="rotate"></span>
+                    <span class="settings-row-text">
+                        <span>Eigene Textbausteine verwerfen</span>
+                        <span class="settings-row-sub" id="settingsResetTexteSub">Alle bearbeiteten Texte auf Standard zurücksetzen</span>
+                    </span>
+                </button>
+                <a class="settings-row" href="bogen.html#zuordnung">
+                    <span class="js-icon" data-icon="checkSquare"></span>
+                    <span class="settings-row-text">
+                        <span>Textbausteine dem Revisionsbogen zuordnen</span>
+                        <span class="settings-row-sub">Fragen des Bogens mit Bausteinen der Datenbank verknüpfen</span>
+                    </span>
+                </a>
+                <button type="button" class="settings-row" id="settingsReloadBtn">
+                    <span class="js-icon" data-icon="rotate"></span>
+                    <span class="settings-row-text">
+                        <span>Datenbank neu laden</span>
+                        <span class="settings-row-sub" id="dataCountLabel">0 Einträge</span>
+                    </span>
+                </button>
+
+                <label class="switch-row" for="autoReloadToggle">
+                    <span class="switch-text">
+                        <span class="switch-title">Automatisch aktualisieren</span>
+                        <span class="switch-hint">Datenbank beim App-Start immer frisch laden statt aus dem Zwischenspeicher</span>
+                    </span>
+                    <span class="switch">
+                        <input type="checkbox" id="autoReloadToggle">
+                        <span class="track" aria-hidden="true"></span>
+                    </span>
+                </label>
+
+                <div class="field">
+                    <span class="field-label">Standard-Exportformat</span>
+                    <div class="segmented" role="group" aria-label="Exportformat">
+                        <button type="button" data-exportformat-choice="doc" aria-pressed="false">Word (.doc)</button>
+                        <button type="button" data-exportformat-choice="txt" aria-pressed="false">Klartext (.txt)</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <span class="settings-group-title">Sicherheit</span>
+
+                <label class="switch-row" for="offlineToggle">
+                    <span class="switch-text">
+                        <span class="switch-title">Offline-Modus</span>
+                        <span class="switch-hint" id="offlineHint">Sperrt Updates und alle Downloads. Die App läuft dann nur mit der installierten Version.</span>
+                    </span>
+                    <span class="switch">
+                        <input type="checkbox" id="offlineToggle">
+                        <span class="track" aria-hidden="true"></span>
+                    </span>
+                </label>
+            </div>
+
+            <div class="settings-group">
+                <span class="settings-group-title">Datenschutz</span>
+
+                <label class="switch-row" for="spellcheckToggle">
+                    <span class="switch-text">
+                        <span class="switch-title">Rechtschreibprüfung in Freitexten</span>
+                        <span class="switch-hint">Erweiterte Prüfungen mancher Browser senden Text an den Hersteller. Namen und Kontaktdaten sind immer ausgenommen.</span>
+                    </span>
+                    <span class="switch">
+                        <input type="checkbox" id="spellcheckToggle" checked>
+                        <span class="track" aria-hidden="true"></span>
+                    </span>
+                </label>
+
+                <div class="field">
+                    <span class="field-label">Aufbewahrung von Revisionen</span>
+                    <div class="segmented" role="group" aria-label="Aufbewahrungsfrist für Revisionen">
+                        <button type="button" data-retention-choice="30" aria-pressed="false">30 Tage</button>
+                        <button type="button" data-retention-choice="90" aria-pressed="false">90 Tage</button>
+                        <button type="button" data-retention-choice="180" aria-pressed="false">180 Tage</button>
+                        <button type="button" data-retention-choice="365" aria-pressed="false">365 Tage</button>
+                    </div>
+                    <span class="switch-hint">Danach erinnert der Revisionsbogen ans Löschen (gezählt ab der letzten Änderung).</span>
+                </div>
+
+                <button type="button" class="settings-row" id="exportBackupBtn">
+                    <span class="js-icon" data-icon="download"></span>
+                    <span class="settings-row-text">
+                        <span>Sicherung exportieren</span>
+                        <span class="settings-row-sub">Entwurf, Revisionen und Einstellungen als Datei – enthält personenbezogene Daten, sicher aufbewahren</span>
+                    </span>
+                </button>
+                <button type="button" class="settings-row" id="importBackupBtn">
+                    <span class="js-icon" data-icon="upload"></span>
+                    <span class="settings-row-text">
+                        <span>Sicherung wiederherstellen</span>
+                        <span class="settings-row-sub">Ersetzt die Daten auf diesem Gerät</span>
+                    </span>
+                </button>
+                <span class="switch-hint" id="storageUsage" aria-live="polite"></span>
+                <input type="file" id="backupFileInput" accept="application/json,.json" hidden>
+
+                <button type="button" class="settings-row is-danger" id="clearAllBtn">
+                    <span class="js-icon" data-icon="trash"></span>
+                    <span class="settings-row-text">
+                        <span>Alle lokalen Daten löschen</span>
+                        <span class="settings-row-sub">Entwurf, Revisionsbögen und Einstellungen zurücksetzen</span>
+                    </span>
+                </button>
+            </div>
+
+            <div class="settings-group">
+                <span class="settings-group-title">Info</span>
+                <div class="settings-row">
+                    <span class="js-icon" data-icon="info"></span>
+                    <span class="settings-row-text">
+                        <span>Tastenkürzel</span>
+                        <span class="settings-row-sub"><kbd>/</kbd> oder <kbd>Strg</kbd>+<kbd>K</kbd> Suche fokussieren · <kbd>Esc</kbd> Overlay schließen</span>
+                    </span>
+                </div>
+                <button type="button" class="settings-row" id="showLegalBtn">
+                    <span class="js-icon" data-icon="info"></span>
+                    <span class="settings-row-text"><span>Nutzungshinweise</span></span>
+                </button>
+                <a class="settings-row" href="datenschutz.html">
+                    <span class="js-icon" data-icon="shield"></span>
+                    <span class="settings-row-text"><span>Datenschutzerklärung</span></span>
+                </a>
+                <a class="settings-row" href="impressum.html">
+                    <span class="js-icon" data-icon="fileText"></span>
+                    <span class="settings-row-text"><span>Impressum</span></span>
+                </a>
+                <label class="switch-row" for="confirmDeleteToggle">
+                    <span class="switch-text">
+                        <span class="switch-title">Sicherheitsabfragen bei Löschen</span>
+                        <span class="switch-hint">Vor dem Entfernen von Daten nachfragen</span>
+                    </span>
+                    <span class="switch">
+                        <input type="checkbox" id="confirmDeleteToggle" checked>
+                        <span class="track" aria-hidden="true"></span>
+                    </span>
+                </label>
+            </div>
+
+            <p class="app-version">ArbeitsSafe · Version 2.1.60</p>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="bausteinModal" hidden role="dialog" aria-modal="true" aria-labelledby="bausteinTitle">
+    <div class="modal-card">
+        <div class="modal-head">
+            <h2 id="bausteinTitle">Textbaustein bearbeiten</h2>
+            <button type="button" class="icon-btn" data-close-modal aria-label="Schließen">
+                <span class="js-icon" data-icon="x"></span>
+            </button>
+        </div>
+        <form class="modal-body baustein-form" id="bausteinForm">
+            <p class="settings-row-sub" id="bausteinSub"></p>
+            <p class="baustein-hinweis" id="bausteinStdHinweis" hidden>Der Standardtext wurde seit Ihrer Bearbeitung aktualisiert. „Standard wiederherstellen“ übernimmt die neue Fassung.</p>
+            <label class="field-label" for="bausteinMangel">Mangel vorgefunden</label>
+            <textarea class="input" id="bausteinMangel" name="mangelVorgefunden" rows="4"></textarea>
+            <label class="field-label" for="bausteinRecht">Rechtsgrundlage</label>
+            <textarea class="input" id="bausteinRecht" name="rechtsgrundlage" rows="3"></textarea>
+            <label class="field-label" for="bausteinHandlung">Handlungsaufforderung</label>
+            <textarea class="input" id="bausteinHandlung" name="handlungsaufforderung" rows="4"></textarea>
+            <p class="settings-row-sub">Änderungen gelten nur auf diesem Gerät und bleiben bei Updates erhalten.</p>
+        </form>
+        <div class="modal-foot baustein-foot">
+            <button type="button" class="btn btn--ghost" id="bausteinResetBtn">Standard wiederherstellen</button>
+            <button type="submit" form="bausteinForm" class="btn btn--primary">Speichern</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="legalModal" hidden role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+    <div class="modal-card">
+        <div class="modal-head">
+            <h2 id="legalTitle">Wichtiger Hinweis</h2>
+            <button type="button" class="icon-btn" data-close-modal aria-label="Schließen" id="legalCloseBtn" hidden>
+                <span class="js-icon" data-icon="x"></span>
+            </button>
+        </div>
+        <div class="modal-body legal-body">
+            <section class="settings-group">
+                <span class="settings-group-title">Nutzungshinweise</span>
+                <p><strong>Willkommen bei ArbeitsSafe.</strong> Die App unterstützt Sie beim Erstellen von Revisionsschreiben.</p>
+                <ul>
+                    <li>Die bereitgestellten Inhalte ersetzen <strong>keine Rechtsberatung</strong>.</li>
+                    <li>Die Verantwortung für die Richtigkeit der finalen Dokumente liegt beim Anwender.</li>
+                </ul>
+            </section>
+
+            <section class="settings-group">
+                <span class="settings-group-title">Datenschutz in Kürze</span>
+                <ul>
+                    <li>Ihre Eingaben, Entwürfe und Revisionsbögen bleiben ausschließlich im Browser auf diesem Gerät. Sie werden nicht an den Betreiber übertragen.</li>
+                    <li>Die App setzt keine Cookies und verwendet kein Tracking.</li>
+                    <li>Beim Aufruf verarbeitet der Hoster (Cloudflare) technisch bedingt Zugriffsdaten wie die IP-Adresse.</li>
+                    <li>Bitte vermeiden Sie Namen und Gesundheitsdaten Dritter in den Texten.</li>
+                </ul>
+                <p class="legal-links">
+                    <a href="datenschutz.html">Datenschutzerklärung</a>
+                    <a href="impressum.html">Impressum</a>
+                </p>
+            </section>
+        </div>
+        <div class="modal-foot">
+            <button type="button" class="btn btn--primary btn--block" id="acceptLegalBtn">Verstanden &amp; fortfahren</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="updateDoneModal" hidden role="dialog" aria-modal="true" aria-labelledby="updateDoneTitle">
+    <div class="modal-card update-done-card">
+        <div class="modal-body update-done-body">
+            <span class="update-done-icon js-icon" data-icon="check"></span>
+            <h2 id="updateDoneTitle">Update erfolgreich</h2>
+            <p id="updateDoneText">ArbeitsSafe ist jetzt auf dem neuesten Stand.</p>
+            <p class="update-done-hint">Ihre gespeicherten Daten sind erhalten geblieben.</p>
+        </div>
+        <div class="modal-foot">
+            <button type="button" class="btn btn--primary btn--block" data-close-modal>Weiter</button>
+        </div>
+    </div>
+</div>
+
+<!-- ================= FEEDBACK ================= -->
+<div class="toast-stack" id="toastStack" role="status" aria-live="polite"></div>
+
+<div class="update-banner" id="updateBanner" hidden role="alert">
+    <span class="js-icon" data-icon="rotate"></span>
+    <span id="updateBannerText">Neue Version verfügbar. Jetzt herunterladen und installieren?</span>
+    <button type="button" class="btn btn--sm btn--ghost" id="dismissUpdateBtn">Später</button>
+    <button type="button" class="btn btn--sm" id="reloadUpdateBtn">Installieren</button>
+</div>
+
+<script type="module" src="js/app.js?v=2.1.60"></script>
+</body>
+</html>

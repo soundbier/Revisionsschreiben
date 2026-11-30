@@ -1,0 +1,11 @@
+{
+  "name": "arbeitssafe",
+  "version": "2.1.60",
+  "private": true,
+  "description": "PWA für Revisionsschreiben im Arbeitsschutz (ohne Build-Tooling, keine Abhängigkeiten)",
+  "scripts": {
+    "gen": "node scripts/gen-gesetze-json.mjs",
+    "build": "node --experimental-vm-modules --no-warnings scripts/build-check.mjs",
+    "test": "node scripts/smoke-test.mjs"
+  }
+}
