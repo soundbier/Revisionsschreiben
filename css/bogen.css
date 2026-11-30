@@ -1156,3 +1156,26 @@ details.bg-note > p { margin: var(--sp-1) 0 var(--sp-1) 22px; }
 .bg-ausw-opts > summary::-webkit-details-marker { display: none; }
 .bg-ausw-opts > summary::after { content: "▾"; color: var(--c-text-3); transition: transform .15s; }
 .bg-ausw-opts[open] > summary::after { transform: rotate(180deg); }
+
+/* --- 2.4 Kartenkopf, Pager-Beschriftung, Tastatur-Weiter --- */
+@media (max-width: 599px) {
+    /* Prüfpunkt-Zähler in eigene Zeile, Titel bekommt die volle Breite */
+    .bg-item-head { flex-wrap: wrap; }
+    .bg-item-head h3 { flex: 1 1 0; }
+    .bg-item:not(.is-collapsed) .bg-item-head .bg-item-meta:not(:empty) {
+        order: 10; flex: 1 0 100%; display: flex; gap: var(--sp-2); align-items: center;
+        margin-top: -2px; font-size: var(--fs-xs);
+    }
+}
+/* „Offene“ im Pager mit Beschriftung unter dem Symbol */
+@media (max-width: 767.98px) {
+    .bg-pager .bg-pager-offen { flex-direction: column; gap: 0; line-height: 1.1; padding-inline: var(--sp-2); }
+    .bg-pager .bg-pager-offen .bg-pager-text--keep { display: block; font-size: 11px; font-weight: 700; }
+}
+.bg-kb-next { display: none; }
+@media (max-width: 1023.98px) {
+    .bogen-page.kb-open.fs-open[data-route="#auswertung"] .bg-kb-next {
+        display: flex; justify-content: flex-end; flex: 0 0 auto;
+        padding: var(--sp-2) var(--sp-3); background: var(--c-surface); border-top: 1px solid var(--c-border);
+    }
+}

@@ -1736,6 +1736,25 @@ function wireEvents() {
     document.addEventListener('keydown', onFormKey);
     wireSwipe();
 
+    // Tastatur offen im Feststellungs-Editor: zum nächsten Textfeld springen, ohne die Tastatur zu schließen.
+    const kbNext = document.getElementById('bgKbNextBtn');
+    kbNext?.addEventListener('pointerdown', e => e.preventDefault());
+    kbNext?.addEventListener('click', () => {
+        const felder = [...document.querySelectorAll('.bg-befund.is-open textarea[data-fs-key]')];
+        const i = felder.indexOf(document.activeElement);
+        const next = felder[i + 1];
+        if (!next) { document.activeElement?.blur(); return; }
+        next.closest('details')?.setAttribute('open', '');
+        next.focus();
+        next.scrollIntoView({ block: 'center', behavior: scrollBehavior() });
+    });
+    document.addEventListener('focusin', e => {
+        if (!kbNext) return;
+        const felder = [...document.querySelectorAll('.bg-befund.is-open textarea[data-fs-key]')];
+        const i = felder.indexOf(e.target);
+        if (i >= 0) kbNext.innerHTML = i < felder.length - 1 ? `Nächstes Feld ${icon('arrowDown', 16)}` : `Fertig ${icon('check', 16)}`;
+    });
+
     DOM.newBtn.addEventListener('click', () => {
         if (!ui.def) { showToast('Bogen nicht geladen', 'error'); return; }
         const rev = store.createRevision(ui.def);
