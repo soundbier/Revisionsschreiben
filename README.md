@@ -2,6 +2,8 @@
 
 PWA zum Erstellen von Revisionsschreiben im Arbeitsschutz: Normen und Textbausteine filtern, zu einem Entwurf zusammenstellen und exportieren. Alle Daten bleiben im Browser.
 
+**→ [Kurzanleitung für Nutzer](ANLEITUNG.md)**
+
 > **Hinweis:** Privates, inoffizielles Projekt – kein Werkzeug einer Behörde und ohne dienstliche Freigabe. Die Nutzung ist freiwillig und auf eigene Verantwortung; Inhalte ohne Gewähr, maßgeblich sind die amtlichen Gesetzestexte. Auf Dienstgeräten gelten die IT-Vorgaben der jeweiligen Dienststelle; auf privaten Geräten keine personen- oder betriebsbezogenen Daten erfassen.
 
 ## Funktionen
