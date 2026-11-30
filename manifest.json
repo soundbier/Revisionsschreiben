@@ -1,7 +1,7 @@
 {
   "name": "Aufsicht+",
   "short_name": "Aufsicht+",
-  "description": "Ihr smarter Generator für Revisionsschreiben im Arbeitsschutz.",
+  "description": "Revisionsschreiben im Arbeitsschutz erstellen. Privates, inoffizielles Projekt; alle Daten bleiben lokal.",
   "start_url": "./index.html",
   "scope": "./",
   "id": "/arbeitssafe/",

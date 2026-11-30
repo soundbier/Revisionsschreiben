@@ -2,6 +2,8 @@
 
 PWA zum Erstellen von Revisionsschreiben im Arbeitsschutz: Normen und Textbausteine filtern, zu einem Entwurf zusammenstellen und exportieren. Alle Daten bleiben im Browser.
 
+> **Hinweis:** Privates, inoffizielles Projekt – kein Werkzeug einer Behörde und ohne dienstliche Freigabe. Die Nutzung ist freiwillig und auf eigene Verantwortung; Inhalte ohne Gewähr, maßgeblich sind die amtlichen Gesetzestexte. Auf Dienstgeräten gelten die IT-Vorgaben der jeweiligen Dienststelle; auf privaten Geräten keine personen- oder betriebsbezogenen Daten erfassen.
+
 ## Funktionen
 
 * **Generator** (`index.html`): Filter nach Gesetz, Paragraf und Absatz, Volltextsuche (`/` bzw. `Strg/Cmd + K`), Entwurf mit Inline-Bearbeitung und Sortierung per Ziehen, Export in die Zwischenablage oder als `.doc`, Sicherung als JSON.
@@ -11,6 +13,13 @@ PWA zum Erstellen von Revisionsschreiben im Arbeitsschutz: Normen und Textbauste
 * **Datenschutz**: Keine Cookies, kein Tracking, keine Drittanbieter; einstellbare Aufbewahrungsfrist für Revisionen.
 * **Offline**: Installierbar, Service Worker mit versioniertem Cache; größere Updates (x1/x2 in x1.x2.x3) erst nach Bestätigung, kleine (nur x3) still im Hintergrund ab dem nächsten Start. Größere Freigabe: `node scripts/bump-version.js --minor` (bzw. `--major`) vor dem Push auf `main`. Ein Startwächter (`js/boot.js`) repariert unvollständige Updates automatisch, statt eine leere Oberfläche zu zeigen.
 * **Offline-Modus** (Einstellungen → Sicherheit): sperrt Updates und alle Downloads der App; sie läuft nur noch mit der installierten Version. Der Service Worker liefert ausschließlich aus dem Cache und lässt neue Versionen bei der Installation scheitern.
+
+## Transparenz und Sicherheit
+
+* Der gesamte Quellcode liegt öffentlich in diesem Repository; es gibt keinen Build-Schritt. Was hier auf `main` liegt, ist genau das, was die PWA ausliefert.
+* Die installierte Version steht in den Einstellungen. Den Code einer Version findet man über die Commit-Historie (die Versionsnummer steht in `js/app.js` und `sw2.js`).
+* Eine Content-Security-Policy in jeder HTML-Seite erlaubt nur Verbindungen zum eigenen Ursprung (`connect-src 'self'`); Daten können technisch nicht an Dritte gesendet werden.
+* Sicherheitslücken bitte gemäß [SECURITY.md](SECURITY.md) melden.
 
 ## Beispiel
 
