@@ -1,4 +1,4 @@
-# Aufsicht+ 🛡️ (v2.2.2)
+# Aufsicht+ 🛡️ (v2.2.3)
 
 PWA zum Erstellen von Revisionsschreiben im Arbeitsschutz: Normen und Textbausteine filtern, zu einem Entwurf zusammenstellen und exportieren. Alle Daten bleiben im Browser.
 

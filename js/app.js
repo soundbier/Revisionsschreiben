@@ -16,7 +16,7 @@ import {
     setDataStatus, syncSearchFieldState, isDesktop, isSplitView, DESKTOP_QUERY
 } from './ui.js';
 
-const APP_VERSION = '2.2.2';
+const APP_VERSION = '2.2.3';
 // Alle Module sind geladen und ausgewertet: Startwächter (js/boot.js) entwarnen.
 window.__arbeitssafeBoot?.();
 const LS = {
