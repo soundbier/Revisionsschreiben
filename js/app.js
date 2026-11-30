@@ -419,7 +419,7 @@ const BACKUP_SCHEMA = {
     arbeitsSafe_confirmdelete: oneOf('true', 'false'),
     arbeitsSafe_offline: oneOf('true', 'false'),
     arbeitsSafe_spellcheck: oneOf('true', 'false'),
-    arbeitsSafe_legal_accepted: v => v.length < 100,
+    arbeitsSafe_legal_accepted_v2: v => v.length < 100,
     arbeitsSafe_diktat_ok: oneOf('0', '1'),
     arbeitsSafe_bogen_einzel: v => v.length < 20,
     arbeitsSafe_bogen_wach: v => v.length < 20,

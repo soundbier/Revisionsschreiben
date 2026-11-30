@@ -48,7 +48,7 @@ try {
     page.on('pageerror', e => errors.push(e.message));
     page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
     // Service Worker blockiert, damit stets der aktuelle Stand getestet wird.
-    await page.addInitScript(() => localStorage.setItem('arbeitsSafe_legal_accepted', 'true'));
+    await page.addInitScript(() => localStorage.setItem('arbeitsSafe_legal_accepted_v2', 'true'));
 
     await page.goto(`${base}/index.html`);
     await page.waitForSelector('.quick-tile');
@@ -226,7 +226,7 @@ try {
     // Startwächter: Scheitert ein Modul (z. B. unvollständiges Update), erst automatisch
     // reparieren (neu laden), danach Hinweis statt leerer Oberfläche.
     const broken = await browser.newContext({ serviceWorkers: 'block' });
-    await broken.addInitScript(() => localStorage.setItem('arbeitsSafe_legal_accepted', 'true'));
+    await broken.addInitScript(() => localStorage.setItem('arbeitsSafe_legal_accepted_v2', 'true'));
     await broken.route('**/js/icons.js*', r => r.abort());
     const bp = await broken.newPage();
     let loads = 0;

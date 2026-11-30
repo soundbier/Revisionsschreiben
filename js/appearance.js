@@ -8,7 +8,7 @@ export const FONTSIZE_KEY = 'arbeitsSafe_fontsize';
 export const SPELLCHECK_KEY = 'arbeitsSafe_spellcheck';
 export const CONFIRM_DELETE_KEY = 'arbeitsSafe_confirmdelete';
 /** Nutzungshinweise bestätigt (Voraussetzung für den Revisionsbogen). */
-export const LEGAL_KEY = 'arbeitsSafe_legal_accepted';
+export const LEGAL_KEY = 'arbeitsSafe_legal_accepted_v2';
 /** Offline-Modus: keine Updates, keine Downloads – die App läuft nur mit der installierten Version. */
 export const OFFLINE_KEY = 'arbeitsSafe_offline';
 /** Merker für den Service Worker (kennt kein localStorage): Existiert dieser Cache, ist gesperrt. */
