@@ -9,6 +9,7 @@ import { icon, hydrateIcons } from '../icons.js';
 import { applyAppearance, confirmDeleteEnabled, LEGAL_KEY } from '../appearance.js';
 import { loadBogen, neinHeisstNichtVorhanden, felderSichtbar, pruefpunktId, pruefpunkteZerlegbar } from './schema.js';
 import * as store from './store.js';
+import * as reihenfolge from './reihenfolge.js';
 import * as kv from '../kv.js';
 import { abschnittFortschritt, gesamtFortschritt, abschnittEntfaellt, istBeantwortet, zaehlt, sichtbareItems } from './progress.js';
 import { abschnittTemplate, kopfdatenTemplate, gruppeLabel, ANTWORT_LABEL, antwortKurz, istKritisch, PLATZHALTER, schnellJa, itemTitel, itemStatus, statusLabel, felderAnzeigen, itemMeta, tnNaechst, tnText, LS_PRIVACY,
@@ -54,6 +55,7 @@ const DOM = {
     toastStack: $('toastStack'),
     saveBanner: $('bgSaveBanner'),
     zuordnung: $('bgZuordnung'),
+    reihenfolge: $('bgReihenfolge'),
     pickModal: $('bgPickModal'),
     pickTitle: $('bgPickTitle'),
     pickSearch: $('bgPickSearch'),
@@ -78,8 +80,8 @@ const ui = {
    ROUTING
    ========================================================================= */
 
-const VIEWS = ['#revisionen', '#erfassen', '#auswertung', '#zuordnung'];
-const OHNE_REVISION = ['#revisionen', '#zuordnung'];
+const VIEWS = ['#revisionen', '#erfassen', '#auswertung', '#zuordnung', '#reihenfolge'];
+const OHNE_REVISION = ['#revisionen', '#zuordnung', '#reihenfolge'];
 
 function navigate(hash) {
     let route = VIEWS.includes(hash) ? hash : '#revisionen';
@@ -95,6 +97,7 @@ function navigate(hash) {
     if (route === '#erfassen') renderForm();
     if (route === '#auswertung') renderAuswertung();
     if (route === '#zuordnung') renderZuordnung();
+    if (route === '#reihenfolge') renderReihenfolge();
     if (location.hash !== route) history.replaceState(null, '', route);
     if (ui.route !== route) { hideUndo(); closeSheet(); }
     ui.route = route;
@@ -107,7 +110,7 @@ function navigate(hash) {
 /** Kopfzeile: in einer geöffneten Revision Betrieb und Fortschritt statt App-Name. */
 function updateHeader(p = null) {
     if (!DOM.headTitle) return;
-    const inRev = ui.rev && ui.def && ui.route !== '#revisionen' && ui.route !== '#zuordnung';
+    const inRev = ui.rev && ui.def && !OHNE_REVISION.includes(ui.route);
     DOM.headTitle.textContent = inRev ? revTitel(ui.rev) : 'Revisionsbogen';
     if (!inRev) { DOM.headSub.hidden = true; return; }
     p ||= gesamtFortschritt(ui.def, ui.rev);
@@ -277,30 +280,33 @@ function sectionChip(id) {
     </button>`;
 }
 
-/** Abschnittsblatt nach Besichtigungsablauf: ① Gespräch → ② Rundgang → ③ Abschluss. */
-const ABLAUF = [
-    { nr: 1, titel: 'Gespräch', gruppen: ['arbeitsschutz', 'umweltschutz'] },
-    { nr: 2, titel: 'Rundgang', gruppen: ['rundgang'] }
-];
+/** Abschnittsblatt nach Besichtigungsablauf (Gespräch / Rundgang, Reihenfolge einstellbar) → Abschluss. */
+const ablaufSchritt = g => (g === 'rundgang' ? 'Rundgang' : 'Gespräch');
 const ablaufKopf = (nr, titel) => `<h3 class="bg-sec-group"><span class="bg-sec-nr" aria-hidden="true">${nr}</span>${esc(titel)}</h3>`;
 
 function sectionBarHTML() {
     const teile = [];
-    for (const schritt of ABLAUF) {
-        teile.push(ablaufKopf(schritt.nr, schritt.titel));
-        if (schritt.nr === 1) teile.push(sectionChip('kopf'));
-        for (const g of schritt.gruppen) {
-            const liste = ui.def.abschnitte.filter(a => a.gruppe === g);
-            if (!liste.length) continue;
-            if (schritt.gruppen.length > 1) {
-                const aus = liste.every(a => abschnittEntfaellt(a, ui.rev));
-                teile.push(`<p class="bg-sec-sub">${esc(gruppeLabel(g))}${g === 'umweltschutz' ? ` <button type="button" class="js-gruppe-entfaellt" data-gruppe="${g}" aria-pressed="${aus}">${aus ? 'wieder aktivieren' : 'gesamt abwählen'}</button>` : ''}</p>`);
-            }
-            teile.push(...liste.map(a => sectionChip(a.id)));
+    const gruppen = reihenfolge.gruppenReihenfolge(ui.def);
+    let nr = 0;
+    let schritt = null;
+    gruppen.forEach((g, gi) => {
+        const liste = ui.def.abschnitte.filter(a => a.gruppe === g);
+        if (!liste.length) return;
+        if (ablaufSchritt(g) !== schritt) {
+            schritt = ablaufSchritt(g);
+            teile.push(ablaufKopf(++nr, schritt));
+            if (nr === 1) teile.push(sectionChip('kopf'));
         }
-    }
+        const mitKopf = schritt === 'Gespräch'
+            && [gruppen[gi - 1], gruppen[gi + 1]].some(n => n && n !== 'rundgang' && ui.def.abschnitte.some(a => a.gruppe === n));
+        if (mitKopf) {
+            const aus = liste.every(a => abschnittEntfaellt(a, ui.rev));
+            teile.push(`<p class="bg-sec-sub">${esc(gruppeLabel(g))}${g === 'umweltschutz' ? ` <button type="button" class="js-gruppe-entfaellt" data-gruppe="${g}" aria-pressed="${aus}">${aus ? 'wieder aktivieren' : 'gesamt abwählen'}</button>` : ''}</p>`);
+        }
+        teile.push(...liste.map(a => sectionChip(a.id)));
+    });
     const offen = befunde(ui.def, ui.rev, { rundgangNein: ui.rundgangNein }).length;
-    teile.push(ablaufKopf(3, 'Abschluss'));
+    teile.push(ablaufKopf(nr + 1, 'Abschluss'));
     teile.push(`
     <a class="bg-chip bg-chip--link" href="#auswertung">
         <span class="bg-chip-status" data-status="kopf" aria-hidden="true">${icon('checkSquare', 14)}</span>
@@ -936,12 +942,25 @@ function onChoice(btn) {
     btn.parentElement.querySelectorAll('.choice').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.val === val)));
     setValue(scope, key, val);
     if (scope === 'kopf') updateBedingteFelder(key);
+    if (scope === 'kopf' && key === UMWELT_KEY) umweltZustaendigkeit(val);
     if (scope !== 'antwort') return;
     const itemEl = btn.closest('.bg-item');
     const item = itemEl && abschnittById(ui.page)?.items.find(it => it.id === key);
     if (!item) return;
     afterMainAnswer(itemEl, item, val);
     if (key === 'c_gb_vorhanden' && val === 'nein') alleGbNein();
+}
+
+const UMWELT_KEY = 'umwelt_zustaendig';
+
+/** Keine Zuständigkeit im Umweltschutz: alle Umweltschutz-Abschnitte „Entfällt“ (bei „Ja“ wieder aktiv). */
+function umweltZustaendigkeit(val) {
+    const ids = ui.def.abschnitte.filter(a => a.gruppe === 'umweltschutz').map(a => a.id);
+    if (!ids.length || (val !== 'ja' && val !== 'nein')) return;
+    ids.forEach(id => { if (val === 'nein') ui.rev.abschnitteEntfallen[id] = true; else delete ui.rev.abschnitteEntfallen[id]; });
+    afterChange();
+    renderSectionBar();
+    showToast(val === 'nein' ? 'Umweltschutz: alle Abschnitte als „Entfällt“ gekennzeichnet' : 'Umweltschutz-Abschnitte wieder aktiviert');
 }
 
 /** Kopffelder mit „zeigeWenn“ ein-/ausblenden; beim Ausblenden wird der Wert gelöscht. */
@@ -1357,6 +1376,68 @@ function zuoZiel(id) {
     return null;
 }
 
+/* =========================================================================
+   REIHENFOLGE (über Einstellungen erreichbar)
+   ========================================================================= */
+
+function renderReihenfolge() {
+    if (!ui.def) return;
+    const gruppen = reihenfolge.gruppenReihenfolge(ui.def);
+    const pfeile = (attr, i, n, label) => `
+        <span class="bg-rf-btns">
+            <button type="button" class="icon-btn js-rf-move" ${attr} data-dir="-1" ${i === 0 ? 'disabled' : ''} aria-label="${esc(label)} nach oben">${icon('arrowUp', 16)}</button>
+            <button type="button" class="icon-btn js-rf-move" ${attr} data-dir="1" ${i === n - 1 ? 'disabled' : ''} aria-label="${esc(label)} nach unten">${icon('arrowDown', 16)}</button>
+        </span>`;
+    DOM.reihenfolge.innerHTML = `
+        ${reihenfolge.istStandardReihenfolge(ui.def) ? '' : `<div class="bg-zuo-actions"><button type="button" class="btn btn--ghost btn--sm js-rf-reset">${icon('rotate', 15)} Standardreihenfolge wiederherstellen</button></div>`}
+        ${gruppen.map((g, gi) => {
+            const liste = ui.def.abschnitte.filter(a => a.gruppe === g);
+            return `
+            <section class="bg-section">
+                <header class="bg-section-head bg-rf-row">
+                    <h2>${esc(gruppeLabel(g))}</h2>
+                    ${pfeile(`data-gruppe="${esc(g)}"`, gi, gruppen.length, `Bereich ${gruppeLabel(g)}`)}
+                </header>
+                ${liste.map((a, ai) => `
+                <div class="bg-rf-row bg-rf-item">
+                    <span>${esc(a.titel)}</span>
+                    ${pfeile(`data-abschnitt="${esc(a.id)}"`, ai, liste.length, a.titel)}
+                </div>`).join('')}
+            </section>`;
+        }).join('')}`;
+}
+
+function rfMove(btn) {
+    const dir = Number(btn.dataset.dir);
+    const r = reihenfolge.ausDef(ui.def);
+    if (btn.dataset.gruppe) {
+        const i = r.gruppen.indexOf(btn.dataset.gruppe);
+        const j = i + dir;
+        if (i < 0 || j < 0 || j >= r.gruppen.length) return;
+        [r.gruppen[i], r.gruppen[j]] = [r.gruppen[j], r.gruppen[i]];
+    } else {
+        const a = abschnittById(btn.dataset.abschnitt);
+        const geschw = r.abschnitte.filter(id => abschnittById(id).gruppe === a.gruppe);
+        const k = geschw.indexOf(a.id) + dir;
+        if (k < 0 || k >= geschw.length) return;
+        const i = r.abschnitte.indexOf(a.id);
+        const j = r.abschnitte.indexOf(geschw[k]);
+        [r.abschnitte[i], r.abschnitte[j]] = [r.abschnitte[j], r.abschnitte[i]];
+    }
+    reihenfolgeSetzen(r);
+    const sel = btn.dataset.gruppe ? `[data-gruppe="${CSS.escape(btn.dataset.gruppe)}"]` : `[data-abschnitt="${CSS.escape(btn.dataset.abschnitt)}"]`;
+    (DOM.reihenfolge.querySelector(`.js-rf-move${sel}[data-dir="${dir}"]:not(:disabled)`)
+        || DOM.reihenfolge.querySelector(`.js-rf-move${sel}:not(:disabled)`))?.focus();
+}
+
+function reihenfolgeSetzen(r) {
+    reihenfolge.speichereReihenfolge(r);
+    reihenfolge.anwenden(ui.def, r);
+    formCache.clear();
+    lastRendered = null;
+    renderReihenfolge();
+}
+
 function openPicker(itemId) {
     const item = zuoZiel(itemId);
     if (!item) return;
@@ -1628,6 +1709,10 @@ function wireEvents() {
         const goto = t.closest('.js-goto-item');
         if (goto) { gotoItem(goto.dataset.abschnitt, goto.dataset.item); return; }
 
+        const rfMoveBtn = t.closest('.js-rf-move');
+        if (rfMoveBtn) { rfMove(rfMoveBtn); return; }
+        if (t.closest('.js-rf-reset')) { reihenfolgeSetzen(null); showToast('Standardreihenfolge wiederhergestellt'); return; }
+
         const grp = t.closest('.js-gruppe-entfaellt');
         if (grp) {
             const ids = ui.def.abschnitte.filter(a => a.gruppe === grp.dataset.gruppe).map(a => a.id);
@@ -1795,6 +1880,7 @@ async function boot() {
 
     try {
         const { def, errors } = await loadBogen();
+        reihenfolge.anwenden(def);
         ui.def = def;
         if (errors.length) {
             DOM.errorBanner.hidden = false;

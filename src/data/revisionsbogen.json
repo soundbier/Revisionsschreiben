@@ -52,6 +52,13 @@
       "hinweis": "Kürzel oder Aktenzeichen genügt – keine Personennamen oder Kontaktdaten."
     },
     {
+      "id": "umwelt_zustaendig",
+      "label": "Zuständigkeit im Bereich Umweltschutz",
+      "typ": "jn",
+      "gruppe": "Termin & Betrieb",
+      "hinweis": "Bei „Nein“ werden alle Umweltschutz-Abschnitte als „Entfällt“ gekennzeichnet."
+    },
+    {
       "id": "tn_sifa",
       "label": "Fachkraft für Arbeitssicherheit (Sifa)",
       "typ": "jn",

@@ -14,8 +14,8 @@
 
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="css/style.css?v=2.2.1">
-    <script src="js/boot.js?v=2.2.1"></script>
+    <link rel="stylesheet" href="css/style.css?v=2.2.2">
+    <script src="js/boot.js?v=2.2.2"></script>
     <link rel="modulepreload" href="js/ui.js">
     <link rel="modulepreload" href="js/icons.js">
     <link rel="modulepreload" href="js/data.js">
@@ -297,6 +297,13 @@
                         <span class="settings-row-sub">Fragen des Bogens mit Bausteinen der Datenbank verknüpfen</span>
                     </span>
                 </a>
+                <a class="settings-row" href="bogen.html#reihenfolge">
+                    <span class="js-icon" data-icon="arrowDown"></span>
+                    <span class="settings-row-text">
+                        <span>Reihenfolge im Revisionsbogen</span>
+                        <span class="settings-row-sub">Bereiche und Abschnitte des Bogens umsortieren</span>
+                    </span>
+                </a>
                 <button type="button" class="settings-row" id="settingsReloadBtn">
                     <span class="js-icon" data-icon="rotate"></span>
                     <span class="settings-row-text">
@@ -424,7 +431,7 @@
                 </label>
             </div>
 
-            <p class="app-version">Aufsicht+ · Version 2.2.1</p>
+            <p class="app-version">Aufsicht+ · Version 2.2.2</p>
         </div>
     </div>
 </div>
@@ -551,6 +558,6 @@
     <button type="button" class="btn btn--sm" id="reloadUpdateBtn">Installieren</button>
 </div>
 
-<script type="module" src="js/app.js?v=2.2.1"></script>
+<script type="module" src="js/app.js?v=2.2.2"></script>
 </body>
 </html>

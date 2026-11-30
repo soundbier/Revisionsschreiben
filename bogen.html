@@ -13,9 +13,9 @@
 
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="css/style.css?v=2.2.1">
-    <link rel="stylesheet" href="css/bogen.css?v=2.2.1">
-    <script src="js/boot.js?v=2.2.1"></script>
+    <link rel="stylesheet" href="css/style.css?v=2.2.2">
+    <link rel="stylesheet" href="css/bogen.css?v=2.2.2">
+    <script src="js/boot.js?v=2.2.2"></script>
     <link rel="modulepreload" href="js/ui.js">
     <link rel="modulepreload" href="js/icons.js">
     <link rel="modulepreload" href="js/data.js">
@@ -27,6 +27,7 @@
     <link rel="modulepreload" href="js/bogen/progress.js">
     <link rel="modulepreload" href="js/bogen/auswertung.js">
     <link rel="modulepreload" href="js/bogen/bausteine.js">
+    <link rel="modulepreload" href="js/bogen/reihenfolge.js">
     <link rel="icon" type="image/png" sizes="192x192" href="icons/img-192x192.png">
     <link rel="apple-touch-icon" href="icons/img-192x192.png">
 </head>
@@ -156,6 +157,19 @@
             </div>
         </section>
 
+        <!-- Ansicht: Reihenfolge der Bereiche/Abschnitte (über Einstellungen erreichbar) -->
+        <section class="bg-view" data-route="#reihenfolge" aria-label="Reihenfolge im Revisionsbogen">
+            <div class="scroll-area bg-scroll">
+                <div class="bg-container">
+                    <div class="bg-list-head">
+                        <h2>Reihenfolge im Revisionsbogen</h2>
+                    </div>
+                    <p class="bg-hint">Legen Sie fest, in welcher Reihenfolge Bereiche und Abschnitte im Bogen, im Abschnittsblatt und in der Auswertung erscheinen. Gilt nur auf diesem Gerät; Antworten bleiben unverändert.</p>
+                    <div class="bg-rev-list" id="bgReihenfolge"></div>
+                </div>
+            </div>
+        </section>
+
         <!-- Ansicht: Zuordnung Textbausteine (über Einstellungen erreichbar) -->
         <section class="bg-view" data-route="#zuordnung" aria-label="Textbausteine zuordnen">
             <div class="scroll-area bg-scroll">
@@ -204,6 +218,6 @@
 
 <div class="toast-stack" id="toastStack" role="status" aria-live="polite"></div>
 
-<script type="module" src="js/bogen/main.js?v=2.2.1"></script>
+<script type="module" src="js/bogen/main.js?v=2.2.2"></script>
 </body>
 </html>
