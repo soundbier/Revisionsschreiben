@@ -1,0 +1,49 @@
+name: CI
+
+# Prüft jede Änderung, bevor sie über main ausgeliefert wird:
+# Build-Prüfung (Syntax, Bogen, gesetze.json), Daten, Versionen, Precache, CSP und Rauchtest.
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build-Prüfung
+        run: npm run build
+
+      - name: Daten, Versionen, Precache, CSP
+        run: npm run check
+
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Playwright installieren
+        run: |
+          npm install --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
+
+      - name: Rauchtest
+        run: npm test
