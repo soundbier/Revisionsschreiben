@@ -604,7 +604,9 @@
 /* --- Bemerkung: Diktat & Vorschläge, Rückgängig --- */
 .bg-bem-tools { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
 .bg-vorschlaege { display: contents; }
-.bg-vorschlaege .chip-btn { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.bg-vorschlaege .chip-btn { max-width: 100%; min-width: 0; font-weight: 600; }
+.bg-vorschlaege .chip-btn .icon-svg { flex: 0 0 auto; }
+.chip-btn-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chip-btn.is-recording { background: var(--c-danger); border-color: var(--c-danger); color: #fff; animation: bg-pulse 1.2s ease-in-out infinite; }
 @keyframes bg-pulse { 50% { opacity: .7; } }
 @media (prefers-reduced-motion: reduce) { .chip-btn.is-recording { animation: none; } }
@@ -1042,6 +1044,13 @@ details.bg-note > p { margin: var(--sp-1) 0 var(--sp-1) 22px; }
     background: var(--c-surface);
 }
 .bg-section.is-einzel > .bg-item.is-current > .choice-group .choice { min-height: 60px; font-size: var(--fs-lg); }
+/* Tablet & PC: Antwortleiste direkt unter der Frage statt am unteren Bildschirmrand */
+@media (min-width: 600px) {
+    #bgForm:has(> .bg-section.is-einzel) { min-height: 0; }
+    .bg-section.is-einzel,
+    .bg-section.is-einzel > .bg-item.is-current { flex: 0 0 auto; }
+    .bg-section.is-einzel > .bg-item.is-current > .choice-group { margin-top: var(--sp-3); }
+}
 
 /* 3.3 Abschlussbesprechung: Mängel nach Abschnitt, kompakte Vollständigkeitszeile, Übernahme unten */
 .bg-ausw-group {

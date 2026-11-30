@@ -223,6 +223,8 @@ button { cursor: pointer; }
 
 .app-shell {
     display: grid;
+    /* minmax(0, …): breite Inhalte (Textfelder im Entwurf) dürfen die Spalte nicht aufweiten */
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr) auto;
     grid-template-areas:
         "header"
@@ -345,12 +347,14 @@ button { cursor: pointer; }
 
 .app-main {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "screens";
 }
 
 .app-screen {
     grid-area: screens;
     min-height: 0;
+    min-width: 0;
     display: none;
     flex-direction: column;
 }
@@ -1008,7 +1012,10 @@ mark.hl {
     background: transparent;
     font-size: var(--fs-base);
     font-weight: 700;
+    line-height: 1.35;
     color: var(--c-text);
+    resize: none;
+    overflow: hidden;
 }
 .draft-title-input:hover { background: var(--c-surface-3); }
 .draft-title-input:focus {

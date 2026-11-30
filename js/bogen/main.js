@@ -778,7 +778,7 @@ function fillVorschlaege() {
         const list = zugeordnet(box.dataset.vorschlaege).map(findBaustein).filter(b => b?.mangelVorgefunden);
         box.innerHTML = list.map(b => `
             <button type="button" class="chip-btn js-vorschlag" data-key="${esc(b.key)}" title="${esc(b.mangelVorgefunden)}">
-                ${icon('plus', 12)} ${esc([b.gesetzKuerzel, b.paragraf].filter(Boolean).join(' '))}${b.titel ? ` – ${esc(b.titel)}` : ''}
+                ${icon('plus', 12)}<span class="chip-btn-text">${esc([b.gesetzKuerzel, b.paragraf].filter(Boolean).join(' '))}${b.titel ? ` – ${esc(b.titel)}` : ''}</span>
             </button>`).join('');
     });
 }
