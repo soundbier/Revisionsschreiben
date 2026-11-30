@@ -16,7 +16,7 @@ import {
     setDataStatus, syncSearchFieldState, isDesktop, isSplitView, DESKTOP_QUERY
 } from './ui.js';
 
-const APP_VERSION = '2.1.60';
+const APP_VERSION = '2.2.0';
 // Alle Module sind geladen und ausgewertet: Startwächter (js/boot.js) entwarnen.
 window.__arbeitssafeBoot?.();
 const LS = {
@@ -834,11 +834,20 @@ function wireEvents() {
     // --- Entwurfs-Eingaben ---
     DOM.draftList?.addEventListener('input', e => {
         const t = e.target;
-        if (t.classList.contains('js-draft-title')) updateDraftField(t.dataset.id, 'titel', t.value);
+        if (t.classList.contains('js-draft-title')) {
+            // Titel bleibt einzeilig (Umbruch nur optisch); eingefügte Zeilenumbrüche werden zu Leerzeichen.
+            if (/[\r\n]/.test(t.value)) t.value = t.value.replace(/\s*[\r\n]+\s*/g, ' ');
+            updateDraftField(t.dataset.id, 'titel', t.value);
+            autoSizeTextarea(t);
+        }
         if (t.classList.contains('js-draft-text')) {
             updateDraftField(t.dataset.id, 'editedText', t.value);
             autoSizeTextarea(t);
         }
+    });
+
+    DOM.draftList?.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && e.target.classList.contains('js-draft-title')) { e.preventDefault(); e.target.blur(); }
     });
 
     DOM.copyDraftBtn?.addEventListener('click', copyDraft);

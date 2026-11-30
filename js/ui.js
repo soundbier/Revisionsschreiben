@@ -698,17 +698,30 @@ export function refreshNormCard(itemId) {
    ENTWURFS-RENDERING
    ========================================================================= */
 
+/** Höhe inkl. Rahmen (box-sizing: border-box), damit nichts abgeschnitten wird. */
+const fullHeight = ta => ta.scrollHeight + ta.offsetHeight - ta.clientHeight;
+
 export function autoSizeTextarea(el) {
     el.style.height = 'auto';
-    el.style.height = `${el.scrollHeight}px`;
+    el.style.height = `${fullHeight(el)}px`;
 }
 
-/** Alle Textareas des Entwurfs anpassen: erst schreiben, dann gesammelt messen (ein Layout statt eines je Feld). */
+/** Alle Textfelder des Entwurfs anpassen: erst schreiben, dann gesammelt messen (ein Layout statt eines je Feld). */
 function autoSizeAll() {
-    const tas = [...DOM.draftList.querySelectorAll('.draft-textarea')];
+    const tas = [...DOM.draftList.querySelectorAll('.draft-textarea, .draft-title-input')];
     tas.forEach(ta => { ta.style.height = 'auto'; });
-    const heights = tas.map(ta => ta.scrollHeight);
+    const heights = tas.map(fullHeight);
     tas.forEach((ta, i) => { ta.style.height = `${heights[i]}px`; });
+}
+
+/* Breitenänderung (Drehen, Fenstergröße, Seitenleiste): Zeilenumbrüche ändern sich → Höhen neu messen. */
+let draftWidth = 0;
+const draftListEl = document.getElementById('draftList');
+if (draftListEl && typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(entries => {
+        const w = Math.round(entries[0].contentRect.width);
+        if (w && w !== draftWidth) { draftWidth = w; refreshDraftSizes(); }
+    }).observe(draftListEl);
 }
 
 /**
@@ -747,8 +760,8 @@ export function renderDraft() {
                         aria-label="Punkt ${idx + 1} verschieben (ziehen)" title="Ziehen zum Sortieren">
                     <span class="draft-num">${idx + 1}</span>
                 </button>
-                <input type="text" class="draft-title-input js-draft-title" data-id="${escapeHTML(item.id)}"
-                       value="${escapeHTML(item.titel)}" aria-label="Titel von Punkt ${idx + 1}">
+                <textarea class="draft-title-input js-draft-title" data-id="${escapeHTML(item.id)}" rows="1"
+                          enterkeyhint="done" aria-label="Titel von Punkt ${idx + 1}">${escapeHTML(item.titel)}</textarea>
                 <div class="draft-item-tools">
                     <button type="button" class="tool-btn js-draft-move" data-idx="${idx}" data-dir="-1"
                             ${idx === 0 ? 'disabled' : ''} aria-label="Nach oben">${icon('arrowUp', 16)}</button>
