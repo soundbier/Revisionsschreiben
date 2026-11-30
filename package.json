@@ -6,6 +6,7 @@
   "scripts": {
     "gen": "node scripts/gen-gesetze-json.mjs",
     "build": "node --experimental-vm-modules --no-warnings scripts/build-check.mjs",
+    "check": "node scripts/ci-checks.mjs",
     "test": "node scripts/smoke-test.mjs"
   }
 }

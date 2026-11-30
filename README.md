@@ -40,6 +40,7 @@ Kein Build-Tooling, keine Abhängigkeiten – die Dateien werden direkt ausgelie
 
 ```bash
 npm run build   # prüft Bogendefinition und Daten
+npm run check   # prüft CSV, Versionen, Precache-Liste und CSP
 npm test        # Playwright-Rauchtest (optional)
 ```
 
@@ -54,5 +55,6 @@ sw2.js, manifest.json      # PWA
 css/style.css
 js/                        # App-Logik (app, data, ui, icons, …)
 js/bogen/                  # Revisionsbogen (schema, store, render, auswertung, …)
-scripts/                   # Build-Prüfung, Rauchtest, Versionierung
+scripts/                   # Build-Prüfung, CI-Prüfungen, Rauchtest, Versionierung
+.github/workflows/          # CI (PRs/Branches), Auto-Version-Bump (main)
 ```

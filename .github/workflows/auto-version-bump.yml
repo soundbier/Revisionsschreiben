@@ -37,7 +37,9 @@ jobs:
         run: node scripts/bump-version.js --since "${{ github.event.before }}"
 
       - name: Daten prüfen
-        run: npm run build
+        run: |
+          npm run build
+          npm run check
 
       - name: Commit und Push
         run: |
